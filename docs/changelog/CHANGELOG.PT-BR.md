@@ -19,6 +19,7 @@
 
 ### Novos recursos
 
+- feat: |Frontend| Adicionar o frontend miuix_frontend.
 - feat: |Administração| Defina a quantidade de letras aleatórias e um prefixo personalizado ao criar uma ou várias caixas de correio.
 - feat: |Webhook| Melhorar o modelo do Bark para usar POST `/push` com `device_key` no corpo JSON em vez da URL; o conteúdo do e-mail não é mais incluído por padrão e as configurações de Webhook salvas permanecem inalteradas.
 - feat: |i18n| Adicionar chinês tradicional, francês, russo e italiano à interface, ao Worker, ao Telegram e à documentação.
@@ -37,6 +38,7 @@
 ### Melhorias
 
 - perf: |Caixa de entrada| A caixa de entrada principal e o modo simples não contam os e-mails por padrão. Ative “Mostrar o total de páginas” em Aparência para usar o total na paginação.
+- docs: |Docs| Adicionar uma introdução e um guia de implantação da interface de três painéis do Miuix.
 - docs: |Docs| Adicionar ao README e ao guia de início rápido uma instrução copiável para implantar com um agente de IA.
 
 ## v1.15.0

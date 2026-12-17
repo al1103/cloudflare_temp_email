@@ -19,6 +19,7 @@
 
 ### Fonctionnalités
 
+- feat: |Frontend| Ajouter le frontend miuix_frontend.
 - feat: |Administration| Définir la longueur du nom aléatoire et un préfixe personnalisé lors de la création individuelle ou par lot de boîtes aux lettres.
 - feat: |Webhook| Améliorer le modèle Bark pour utiliser POST `/push` avec `device_key` dans le corps JSON plutôt que dans l'URL ; le contenu du courrier n'est plus inclus par défaut et les configurations Webhook enregistrées restent inchangées.
 - feat: |i18n| Ajouter le chinois traditionnel, le français, le russe et l’italien à l’interface, au Worker, à Telegram et à la documentation.
@@ -37,6 +38,7 @@
 ### Améliorations
 
 - perf: |Boîte de réception| La boîte principale et le mode simple ne comptent pas les messages par défaut. Activez « Afficher le nombre total de pages » dans Apparence pour utiliser le total pour la pagination.
+- docs: |Docs| Ajouter une présentation et un guide de déploiement de l’interface Miuix à trois volets.
 - docs: |Docs| Ajouter une consigne de déploiement avec un agent IA à copier depuis le README et le guide de démarrage rapide.
 
 ## v1.15.0

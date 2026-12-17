@@ -19,6 +19,7 @@
 
 ### 新功能
 
+- feat: |前端| 加入 miuix_frontend 前端。
 - feat: |管理後台| 單個和批次建立信箱時均可設定隨機名稱長度和自訂前綴。
 - feat: |Webhook| 改進 Bark 模板：改用 POST `/push`，`device_key` 放在 JSON 請求體而非 URL 中；預設不再包含郵件正文，已儲存的 Webhook 設定不受影響。
 - feat: |i18n| 為前端、Worker、Telegram 和文件加入繁體中文、法文、俄文及義大利文。
@@ -37,6 +38,7 @@
 ### 改進
 
 - perf: |信箱| 主信箱和極簡模式預設不統計郵件總數，可在「外觀」開啟「顯示總頁數」。
+- docs: |Docs| 新增 Miuix 三欄前端介紹與部署指南。
 - docs: |Docs| 在 README 和快速開始中加入可複製的 AI Agent 部署提示詞。
 
 ## v1.15.0

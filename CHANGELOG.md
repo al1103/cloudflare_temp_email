@@ -19,6 +19,7 @@
 
 ### Features
 
+- feat: |Frontend| Add the miuix_frontend frontend.
 - feat: |Admin| Set the random letter count and a custom prefix when creating one or multiple mailboxes.
 - feat: |Webhook| Improve the Bark preset to POST to `/push` with `device_key` in the JSON body instead of the URL; mail content is no longer included by default, and saved Webhook configurations are unchanged.
 - feat: |i18n| Add Traditional Chinese, French, Russian, and Italian across the interface, Worker, Telegram, and documentation.
@@ -37,6 +38,7 @@
 ### Improvements
 
 - perf: |Mailbox| The main inbox and Simple Mode skip the email count by default. Enable **Show total pages** in Appearance to use the count for pagination.
+- docs: |Docs| Add an overview and deployment guide for the Miuix three-pane frontend.
 - docs: |Docs| Add a copyable AI agent deployment prompt to the README and Quick Start.
 
 ## v1.15.0
