@@ -29,6 +29,10 @@
 
 ### Correcciones de errores
 
+- fix: |Frontend| Actualizar Turnstile si falla la creación del buzón y esperar un nuevo token antes de volver a intentarlo.
+- fix: |Proxy IMAP| Enviar en STARTTLS la cadena de certificados completa de `imap_tls_cert` y no solo el certificado final, para que los clientes ya no fallen con «unable to get local issuer certificate» al usar un PEM fullchain.
+- fix: |Autenticación| Aplicar el límite de solicitudes por IP configurado al inicio de sesión con contraseña de buzones y cuentas de usuario y comparar las contraseñas en tiempo constante. La comparación en tiempo constante también se aplica a las contraseñas de administración y de acceso al sitio.
+- fix: |Frontend| Eliminar los espacios y saltos de línea al principio y al final de la credencial antes de iniciar sesión en el buzón.
 - fix: |Buzón| Los buzones de la lista de permitidos pueden usar un modelo personalizado en lugar del modelo predeterminado del sitio.
 - fix: |Buzón| Basta con activar `ENABLE_CUSTOM_MAIL_PROCESSING` para usar el proxy con modelos personalizados, sin cambiar las rutas del Worker.
 - fix: |Webhook| Bloquear SSRF mediante URL de webhook configuradas por el usuario: al activar, probar y entregar solo se aceptan URL http/https públicas sin credenciales incrustadas, ya no se siguen redirecciones (sustituya las URL que redirigen por el destino final), un webhook antiguo desactivado aún puede apagarse y una entrega fallida ya no suprime las demás.

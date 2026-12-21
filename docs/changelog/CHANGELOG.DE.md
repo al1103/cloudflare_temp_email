@@ -29,6 +29,10 @@
 
 ### Fehlerbehebungen
 
+- fix: |Frontend| Nach einem fehlgeschlagenen Versuch, ein Postfach zu erstellen, wird Turnstile aktualisiert. Ein erneuter Versuch ist erst mit einem neuen Token möglich.
+- fix: |IMAP Proxy| Bei STARTTLS die vollständige Zertifikatskette aus `imap_tls_cert` statt nur des Leaf-Zertifikats senden, damit Clients bei einer Fullchain-PEM-Datei nicht mehr mit „unable to get local issuer certificate“ scheitern.
+- fix: |Authentifizierung| Die konfigurierte Ratenbegrenzung pro IP gilt jetzt auch für die Passwortanmeldung bei Postfächern und Benutzerkonten. Passwörter werden zeitkonstant verglichen. Dies gilt auch für Admin- und Website-Passwörter.
+- fix: |Frontend| Beim Anmelden am Postfach werden Leerzeichen und Zeilenumbrüche am Anfang und Ende des Zugangstokens automatisch entfernt.
 - fix: |Postfach| Postfächer auf der Freigabeliste können statt des Standardmodells der Instanz ein eigenes Modell verwenden.
 - fix: |Postfach| Für den Proxy für eigene Modelle reicht `ENABLE_CUSTOM_MAIL_PROCESSING` aus. Das Routing des Workers bleibt unverändert.
 - fix: |Webhook| SSRF über benutzerkonfigurierte Webhook-URLs blockieren: Beim Aktivieren, Testen und Zustellen werden nur öffentliche http/https-URLs ohne eingebettete Zugangsdaten akzeptiert, Weiterleitungen werden nicht mehr gefolgt (ersetzen Sie weiterleitende URLs durch das endgültige Ziel), ein deaktivierter alter Webhook kann weiterhin ausgeschaltet werden, und eine fehlgeschlagene Zustellung unterdrückt die anderen nicht mehr.

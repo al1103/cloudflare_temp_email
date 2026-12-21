@@ -29,6 +29,10 @@
 
 ### Bug Fixes
 
+- fix: |Frontend| Refresh Turnstile after a failed mailbox creation attempt and wait for a new token before retrying.
+- fix: |IMAP Proxy| Send the full certificate chain from `imap_tls_cert` on STARTTLS instead of only the leaf certificate, so clients no longer fail with "unable to get local issuer certificate" when it is a fullchain PEM.
+- fix: |Authentication| Apply the configured IP rate limit to mailbox and user password logins and use timing-safe password comparisons. Use timing-safe comparisons for admin and site passwords as well.
+- fix: |Frontend| Trim leading and trailing whitespace from mailbox credentials before login.
 - fix: |Mailbox| Let allowlisted mailboxes override the default site model with a custom model.
 - fix: |Mailbox| Allow custom model proxying with `ENABLE_CUSTOM_MAIL_PROCESSING` alone, without changing the Worker’s routing settings.
 - fix: |Webhook| Block SSRF via user-configured webhook URLs: only public http/https URLs without embedded credentials are accepted on enable, test and delivery, redirects are no longer followed (replace redirecting URLs with the final endpoint), a disabled legacy webhook can still be turned off, and one failed delivery no longer suppresses the others.

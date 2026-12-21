@@ -29,6 +29,10 @@
 
 ### 問題修復
 
+- fix: |前端| 建立信箱失敗後自動重新整理 Turnstile，取得新權杖後才能重試。
+- fix: |IMAP 代理| STARTTLS 時發送 `imap_tls_cert` 中的完整憑證鏈，而不是只發送葉子憑證，修復使用 fullchain 憑證時客戶端無法驗證憑證（unable to get local issuer certificate）的問題。
+- fix: |驗證| 信箱和使用者帳號以密碼登入時，套用已設定的 IP 請求頻率限制，並使用可防範時序攻擊的密碼比對方式。管理員和全站存取密碼也採用可防範時序攻擊的比對方式。
+- fix: |前端| 登入郵箱時自動移除憑證開頭和結尾的空格與換行符號。
 - fix: |郵箱| 白名單內的郵箱預設使用站點模型，也可設定自己的模型。
 - fix: |郵箱| 只需啟用 `ENABLE_CUSTOM_MAIL_PROCESSING` 即可使用自訂模型代理，無需修改 Worker 路由設定。
 - fix: |Webhook| 阻止透過使用者設定的 Webhook URL 進行 SSRF：啟用、測試和發送時只接受不含內嵌憑據的公網 http/https URL，不再跟隨重新導向（依賴跳轉的 URL 請改成最終位址），已關閉的舊 Webhook 仍可儲存關閉，單一發送失敗不再阻止其他 Webhook。
