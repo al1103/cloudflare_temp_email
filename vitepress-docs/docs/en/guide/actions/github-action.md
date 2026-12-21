@@ -62,6 +62,16 @@ For `PAGE_TOML`, set the top-level `name` to your Cloudflare Pages project name 
 - If you need separate frontend and backend deployment that talks to Worker directly, find `Deploy Frontend` and click `Run workflow` to select a branch and deploy manually
 - If you need Pages deployment with Page Functions forwarding backend requests, find `Deploy Frontend with page function` and click `Run workflow` to deploy manually
 
+### Automatic Deployment (CI/CD)
+
+The deploy workflows also run automatically when code changes:
+
+- Pushing commits to `main` (including merging a pull request) redeploys the production frontend whenever files under `frontend/` or the workflow itself change
+- Opening or updating a pull request against `main` runs the frontend unit tests and build, then deploys a preview to the Cloudflare Pages branch `pr-<number>` (skipped for pull requests from forks, where repository secrets are unavailable)
+- `Deploy Backend` redeploys the Worker when files under `worker/`, `frontend/`, or `pages/` change on `main`
+- Every deploy runs the unit tests and a production build first; tag pushes and `Upstream Sync` keep deploying as before
+- Preview deployments appear in the Cloudflare Pages dashboard under the `pr-<number>` branch and do not affect production
+
 Before testing incoming mail, set up Email Routing and direct the catch-all rule to the deployed Worker. [Email Routing](../email-routing)
 
 ### Auto-Update with Page Functions Forwarding

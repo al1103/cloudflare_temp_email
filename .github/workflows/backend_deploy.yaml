@@ -5,9 +5,19 @@ on:
     workflows: [Upstream Sync]
     types: [completed]
   push:
+    branches: [main]
     tags:
       - "v*"
+    paths:
+      - "worker/**"
+      - "frontend/**"
+      - "pages/**"
+      - ".github/workflows/backend_deploy.yaml"
   workflow_dispatch:
+
+concurrency:
+  group: deploy-backend-production
+  cancel-in-progress: true
 
 jobs:
   deploy:

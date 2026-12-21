@@ -49,6 +49,7 @@
 - docs: |Docs| 新增 Miuix 三栏前端介绍与部署指南。
 - docs: |Docs| 在 README 和快速开始中加入可复制的 AI Agent 部署提示词。
 - style: |前端| 重新整理收件箱工具栏：分组胶囊按钮、带文字的自动刷新开关、图标按钮和搜索框，并简化空收件箱提示。
+- ci: |CI/CD| 推送到 `main` 或提交 Pull Request 时自动部署前端（PR 部署到预览分支 `pr-<编号>`），`main` 上 `worker/`、`frontend/` 或 `pages/` 变更时自动部署 Worker，并在每次部署前运行单元测试和生产构建。
 
 ## v1.15.0
 

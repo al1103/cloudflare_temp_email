@@ -49,6 +49,7 @@
 - docs: |Docs| Adicionar uma introdução e um guia de implantação da interface de três painéis do Miuix.
 - docs: |Docs| Adicionar ao README e ao guia de início rápido uma instrução copiável para implantar com um agente de IA.
 - style: |Frontend| Reorganiza a barra de ferramentas da caixa de entrada em grupos com botão de atualização automática rotulado, botões com ícone e campo de busca, e simplifica o estado de caixa vazia.
+- ci: |CI/CD| Implanta o frontend automaticamente em pushes para `main` e em pull requests (branch de pré-visualização `pr-<número>`), implanta o Worker quando `worker/`, `frontend/` ou `pages/` mudam em `main`, e executa testes unitários e build de produção antes de cada implantação.
 
 ## v1.15.0
 

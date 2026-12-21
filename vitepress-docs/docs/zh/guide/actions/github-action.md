@@ -62,6 +62,16 @@
 - 如果需要前后端分离并直连 Worker, 找到 `Deploy Frontend`，点击 `Run workflow` 选择分支手动部署
 - 如果需要通过 Page Functions 转发后端请求的 Pages 部署, 找到 `Deploy Frontend with page function`，点击 `Run workflow` 手动部署
 
+### 自动部署（CI/CD）
+
+部署工作流也会在代码变更时自动运行：
+
+- 推送到 `main`（包括合并 Pull Request）时，只要 `frontend/` 或工作流文件有变更，就会自动重新部署生产环境前端
+- 向 `main` 提交或更新 Pull Request 时，会先运行前端单元测试和构建，然后部署到 Cloudflare Pages 的 `pr-<编号>` 预览分支（来自 fork 的 PR 无法读取仓库 Secrets，会自动跳过部署）
+- `Deploy Backend` 在 `main` 上的 `worker/`、`frontend/` 或 `pages/` 有变更时自动重新部署 Worker
+- 每次部署前都会先执行单元测试和生产构建；标签推送与 `Upstream Sync` 的部署行为保持不变
+- 预览部署可在 Cloudflare Pages 控制台的 `pr-<编号>` 分支中查看，不影响生产环境
+
 测试收件前，请开启邮件路由并将 Catch-all 规则指向已部署的 Worker。[配置邮件路由](../email-routing)
 
 ### 自动更新与 Page Functions 转发

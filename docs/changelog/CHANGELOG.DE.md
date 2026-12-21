@@ -49,6 +49,7 @@
 - docs: |Docs| Übersicht und Bereitstellungsanleitung für das dreispaltige Miuix-Frontend ergänzen.
 - docs: |Docs| Einen kopierbaren Prompt für die Bereitstellung mit einem KI-Agenten in README und Schnellstart ergänzen.
 - style: |Frontend| Überarbeitet die Posteingangs-Symbolleiste mit gruppierten Pill-Steuerelementen, beschriftetem Auto-Aktualisieren-Schalter, Icon-Schaltflächen und Suchfeld sowie einem vereinfachten Leerzustand.
+- ci: |CI/CD| Stellt das Frontend bei Pushes auf `main` und bei Pull Requests automatisch bereit (Vorschau-Branch `pr-<Nummer>`), stellt den Worker bei Änderungen an `worker/`, `frontend/` oder `pages/` auf `main` bereit und führt vor jedem Deployment Unit-Tests und einen Produktions-Build aus.
 
 ## v1.15.0
 
