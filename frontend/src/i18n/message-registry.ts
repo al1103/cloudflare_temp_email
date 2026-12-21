@@ -103,6 +103,10 @@ export const MESSAGE_REGISTRY = {
       "en": "Your inbox is empty",
       "zh": "收件箱为空"
     },
+    "emptyInboxTip": {
+      "en": "New messages will appear here automatically.",
+      "zh": "新邮件会自动显示在这里。"
+    },
     "forwardMail": {
       "en": "Forward",
       "zh": "转发"

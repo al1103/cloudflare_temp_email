@@ -48,6 +48,7 @@
 - perf: |Caixa de entrada| A caixa de entrada principal e o modo simples não contam os e-mails por padrão. Ative “Mostrar o total de páginas” em Aparência para usar o total na paginação.
 - docs: |Docs| Adicionar uma introdução e um guia de implantação da interface de três painéis do Miuix.
 - docs: |Docs| Adicionar ao README e ao guia de início rápido uma instrução copiável para implantar com um agente de IA.
+- style: |Frontend| Reorganiza a barra de ferramentas da caixa de entrada em grupos com botão de atualização automática rotulado, botões com ícone e campo de busca, e simplifica o estado de caixa vazia.
 
 ## v1.15.0
 

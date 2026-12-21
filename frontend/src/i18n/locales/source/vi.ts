@@ -742,6 +742,7 @@ export const viMessages = {
   "views.common.Login.getNewEmailTip3": "Bạn có thể chọn một tên miền từ danh sách thả xuống.",
   "views.admin.AccountSettings.tip": "Bạn có thể nhập thủ công nhiều giá trị vào ô chọn bên dưới rồi nhấn Enter",
   "components.MailBox.emptyInbox": "Hộp thư đến của bạn trống",
+  "components.MailBox.emptyInboxTip": "Thư mới sẽ tự động xuất hiện ở đây.",
   "views.index.SendMail.fromName": "Tên và địa chỉ của bạn, để trống Tên để dùng địa chỉ email",
   "views.admin.SendMail.fromName": "Tên và địa chỉ của bạn, để trống Tên để dùng địa chỉ email",
   "components.AddressCredentialModal.passwordOnlyTip": "Đăng nhập bằng mật khẩu hộp thư để xem session token.",

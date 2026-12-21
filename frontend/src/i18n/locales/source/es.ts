@@ -742,6 +742,7 @@ export const esMessages = {
   "views.common.Login.getNewEmailTip3": "Puedes elegir un dominio en la lista desplegable.",
   "views.admin.AccountSettings.tip": "Puedes introducir manualmente los siguientes valores y pulsar Enter para añadirlos",
   "components.MailBox.emptyInbox": "Tu bandeja de entrada está vacía",
+  "components.MailBox.emptyInboxTip": "Los mensajes nuevos aparecerán aquí automáticamente.",
   "views.index.SendMail.fromName": "Tu nombre y dirección; deja el nombre vacío para usar el correo",
   "views.admin.SendMail.fromName": "Tu nombre y dirección; deja el nombre vacío para usar el correo",
   "components.AddressCredentialModal.passwordOnlyTip": "Inicia sesión con la contraseña del buzón para ver un token de sesión.",

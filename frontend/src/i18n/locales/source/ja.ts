@@ -742,6 +742,7 @@ export const jaMessages = {
   "views.common.Login.getNewEmailTip3": "ドロップダウン一覧からドメインを選択できます。",
   "views.admin.AccountSettings.tip": "以下の複数選択項目は手動入力して Enter で追加できます",
   "components.MailBox.emptyInbox": "受信箱は空です",
+  "components.MailBox.emptyInboxTip": "新着メールはここに自動的に表示されます。",
   "views.index.SendMail.fromName": "あなたの名前とアドレス。名前を空欄にするとメールアドレスを使用します",
   "views.admin.SendMail.fromName": "あなたの名前とアドレス。名前を空欄にするとメールアドレスを使用します",
   "components.AddressCredentialModal.passwordOnlyTip": "メールボックスのパスワードでログインすると、セッショントークンを確認できます。",

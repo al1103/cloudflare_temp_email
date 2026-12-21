@@ -48,6 +48,7 @@
 - perf: |Casella di posta| La casella principale e la modalità semplice non contano i messaggi per impostazione predefinita. Per usare il conteggio nella paginazione, attiva «Mostra il numero totale di pagine» in Aspetto.
 - docs: |Docs| Aggiungere una panoramica e una guida alla distribuzione dell’interfaccia Miuix a tre riquadri.
 - docs: |Docs| Aggiungere al README e alla guida rapida una richiesta da copiare per la distribuzione con un agente IA.
+- style: |Frontend| Riorganizza la barra degli strumenti della casella di posta in controlli raggruppati (interruttore di aggiornamento automatico etichettato, pulsanti con icona e campo di ricerca) e semplifica lo stato di casella vuota.
 
 ## v1.15.0
 

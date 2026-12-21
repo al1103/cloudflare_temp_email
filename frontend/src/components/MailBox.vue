@@ -3,17 +3,19 @@ import { watch, onMounted, ref, onBeforeUnmount, computed } from "vue";
 import { useMessage, useThemeVars } from 'naive-ui'
 import { useScopedI18n } from '@/i18n/app'
 import { useGlobalState } from '../store'
-import { CloudDownloadRound, ArrowBackIosNewFilled, ArrowForwardIosFilled, InboxRound } from '@vicons/material'
+import { CloudDownloadRound, ArrowBackIosNewFilled, ArrowForwardIosFilled, InboxRound, RefreshRound, SearchRound } from '@vicons/material'
 import { useIsMobile } from '../utils/composables'
 import { processItem } from '../utils/email-parser'
 import { buildReplyModel, buildForwardModel } from '../utils/mail-actions'
 import { useMailboxSplit } from '../utils/mailbox-split'
+import { useHomeThemeStyle } from '../utils/home-theme'
 import MailContentRenderer from "./MailContentRenderer.vue";
 import MailSummary from "./MailSummary.vue";
 import InboxPagination from "./InboxPagination.vue";
 
 const message = useMessage()
 const themeVars = useThemeVars()
+const themeStyle = useHomeThemeStyle()
 const isMobile = useIsMobile()
 
 const props = defineProps({
@@ -406,54 +408,64 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div>
+  <div class="mailbox-root" :style="themeStyle">
     <div v-if="!isMobile" class="left">
-      <div style="margin-bottom: 10px;">
-        <n-space v-if="multiActionMode" align="center">
-          <n-button @click="multiActionModeClick(false)" tertiary>
+      <div class="mail-toolbar">
+        <n-flex v-if="multiActionMode" align="center" :size="8" class="mail-toolbar__group">
+          <n-button @click="multiActionModeClick(false)" tertiary round size="small">
             {{ t('cancelMultiAction') }}
           </n-button>
-          <n-button @click="multiActionSelectAll(true)" tertiary>
+          <n-button @click="multiActionSelectAll(true)" tertiary round size="small">
             {{ t('selectAll') }}
           </n-button>
-          <n-button @click="multiActionSelectAll(false)" tertiary>
+          <n-button @click="multiActionSelectAll(false)" tertiary round size="small">
             {{ t('unselectAll') }}
           </n-button>
           <n-popconfirm v-if="enableUserDeleteEmail" @positive-click="multiActionDeleteMail">
             <template #trigger>
-              <n-button tertiary type="error">{{ t('delete') }}</n-button>
+              <n-button tertiary type="error" round size="small">{{ t('delete') }}</n-button>
             </template>
             {{ t('deleteMailTip') }}
           </n-popconfirm>
-          <n-button @click="multiActionDownload" tertiary type="info">
+          <n-button @click="multiActionDownload" tertiary type="info" round size="small">
             <template #icon>
               <n-icon :component="CloudDownloadRound" />
             </template>
             {{ t('downloadMail') }}
           </n-button>
-        </n-space>
-        <n-space v-else align="center">
-          <n-button @click="multiActionModeClick(true)" type="primary" tertiary>
-            {{ t('multiAction') }}
-          </n-button>
-          <InboxPagination v-if="hasMore !== undefined" v-model:page="page" v-model:page-size="pageSize" :has-more="hasMore" :disabled="loading" />
-          <n-pagination v-else v-model:page="page" v-model:page-size="pageSize" :item-count="count" :page-sizes="[20, 50, 100]"
-            show-size-picker />
-          <n-switch v-model:value="autoRefresh" :round="false">
-            <template #checked>
-              {{ t('refreshAfter', { msg: autoRefreshInterval }) }}
-            </template>
-            <template #unchecked>
-              {{ t('autoRefresh') }}
-            </template>
-          </n-switch>
-          <n-button @click="backFirstPageAndRefresh" type="primary" tertiary>
-            {{ t('refresh') }}
-          </n-button>
-          <n-input v-if="showFilterInput" v-model:value="localFilterKeyword"
-            :placeholder="t('keywordQueryTip')" style="width: 200px; display: flex; align-items: center;"
-            clearable />
-        </n-space>
+        </n-flex>
+        <template v-else>
+          <div class="mail-toolbar__group">
+            <n-button @click="multiActionModeClick(true)" type="primary" secondary round size="small">
+              {{ t('multiAction') }}
+            </n-button>
+            <InboxPagination v-if="hasMore !== undefined" v-model:page="page" v-model:page-size="pageSize" :has-more="hasMore" :disabled="loading" />
+            <n-pagination v-else v-model:page="page" v-model:page-size="pageSize" :item-count="count" :page-sizes="[20, 50, 100]"
+              show-size-picker size="small" />
+          </div>
+          <div class="mail-toolbar__group mail-toolbar__group--end">
+            <button type="button" class="mail-auto-refresh" :class="{ 'is-active': autoRefresh }"
+              role="switch" :aria-checked="autoRefresh" :aria-label="t('autoRefresh')"
+              @click="autoRefresh = !autoRefresh">
+              <span class="mail-auto-refresh__track" aria-hidden="true">
+                <span class="mail-auto-refresh__thumb" />
+              </span>
+              <span>{{ autoRefresh ? t('refreshAfter', { msg: autoRefreshInterval }) : t('autoRefresh') }}</span>
+            </button>
+            <n-button @click="backFirstPageAndRefresh" type="primary" secondary round size="small">
+              <template #icon>
+                <n-icon :component="RefreshRound" />
+              </template>
+              {{ t('refresh') }}
+            </n-button>
+            <n-input v-if="showFilterInput" v-model:value="localFilterKeyword"
+              :placeholder="t('keywordQueryTip')" size="small" clearable class="mail-filter-input">
+              <template #prefix>
+                <n-icon :component="SearchRound" />
+              </template>
+            </n-input>
+          </div>
+        </template>
       </div>
       <n-split class="left" direction="horizontal" :max="splitMax" :min="splitMin" :resize-trigger-size="8"
         :size="splitSize" :on-update:size="onSplitUpdate" v-if="!mailListView || curMail">
@@ -515,13 +527,17 @@ onBeforeUnmount(() => {
               :enableMailProcessing="enableMailProcessing"
               :onDelete="deleteMail" :onReply="replyMail" :onForward="forwardMail" :onSaveToS3="saveToS3Proxy" />
           </n-card>
-          <n-card :bordered="false" embedded class="mail-item" v-else>
-            <n-result status="info" :title="page === 1 && !rawData.length ? t('emptyInbox') : t('pleaseSelectMail')">
-              <template #icon>
-                <n-icon :component="InboxRound" :size="100" />
-              </template>
-            </n-result>
-          </n-card>
+          <div v-else class="mail-empty">
+            <div class="mail-empty__icon">
+              <n-icon :component="InboxRound" :size="52" />
+            </div>
+            <h3 class="mail-empty__title">
+              {{ page === 1 && !rawData.length ? t('emptyInbox') : t('pleaseSelectMail') }}
+            </h3>
+            <p v-if="page === 1 && !rawData.length" class="mail-empty__hint">
+              {{ t('emptyInboxTip') }}
+            </p>
+          </div>
         </template>
       </n-split>
       <div v-else class="mail-list-scroll mail-list-compact">
@@ -538,24 +554,35 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="left" v-else>
-      <n-space justify="space-between" align="center" :size="[8, 8]">
-        <InboxPagination v-if="hasMore !== undefined" v-model:page="page" v-model:page-size="pageSize" :has-more="hasMore" :disabled="loading" compact />
-        <n-pagination v-else v-model:page="page" v-model:page-size="pageSize" :item-count="count" simple size="small" />
-        <n-switch v-model:value="autoRefresh" size="small" :round="false">
-          <template #checked>
-            {{ t('refreshAfter', { msg: autoRefreshInterval }) }}
-          </template>
-          <template #unchecked>
-            {{ t('autoRefresh') }}
-          </template>
-        </n-switch>
-        <n-button @click="backFirstPageAndRefresh" tertiary size="small" type="primary">
-          {{ t('refresh') }}
-        </n-button>
-      </n-space>
-      <div v-if="showFilterInput" style="padding: 0 10px; margin-top: 8px; margin-bottom: 10px;">
+      <div class="mail-toolbar mail-toolbar--mobile">
+        <div class="mail-toolbar__group">
+          <InboxPagination v-if="hasMore !== undefined" v-model:page="page" v-model:page-size="pageSize" :has-more="hasMore" :disabled="loading" compact />
+          <n-pagination v-else v-model:page="page" v-model:page-size="pageSize" :item-count="count" simple size="small" />
+        </div>
+        <div class="mail-toolbar__group mail-toolbar__group--end">
+          <button type="button" class="mail-auto-refresh" :class="{ 'is-active': autoRefresh }"
+            role="switch" :aria-checked="autoRefresh" :aria-label="t('autoRefresh')"
+            @click="autoRefresh = !autoRefresh">
+            <span class="mail-auto-refresh__track" aria-hidden="true">
+              <span class="mail-auto-refresh__thumb" />
+            </span>
+            <span>{{ autoRefresh ? t('refreshAfter', { msg: autoRefreshInterval }) : t('autoRefresh') }}</span>
+          </button>
+          <n-button @click="backFirstPageAndRefresh" type="primary" secondary round size="small">
+            <template #icon>
+              <n-icon :component="RefreshRound" />
+            </template>
+            {{ t('refresh') }}
+          </n-button>
+        </div>
+      </div>
+      <div v-if="showFilterInput" class="mail-filter-row">
         <n-input v-model:value="localFilterKeyword"
-          :placeholder="t('keywordQueryTip')" size="small" clearable />
+          :placeholder="t('keywordQueryTip')" size="small" clearable class="mail-filter-input">
+          <template #prefix>
+            <n-icon :component="SearchRound" />
+          </template>
+        </n-input>
       </div>
       <div class="mail-list-scroll mail-list-compact">
         <n-list hoverable clickable>
@@ -680,5 +707,173 @@ pre {
 
 .split-handle:hover .split-handle__grip {
   background-color: var(--n-resize-trigger-color-hover);
+}
+
+.mailbox-root {
+  width: 100%;
+}
+
+.mail-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--home-divider, #efeff5);
+  border-radius: 14px;
+  background: var(--home-action, #fafafc);
+}
+
+.mail-toolbar--mobile {
+  align-items: stretch;
+}
+
+.mail-toolbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mail-toolbar__group--end {
+  margin-inline-start: auto;
+}
+
+.mail-auto-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--home-border, #e0e0e6);
+  border-radius: 999px;
+  background: var(--home-card, #ffffff);
+  color: var(--home-text-2, #333639);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.mail-auto-refresh:hover {
+  border-color: color-mix(in srgb, var(--home-primary, #18a058) 45%, var(--home-border, #e0e0e6));
+}
+
+.mail-auto-refresh.is-active {
+  border-color: color-mix(in srgb, var(--home-primary, #18a058) 38%, transparent);
+  background: color-mix(in srgb, var(--home-primary, #18a058) 10%, transparent);
+  color: var(--home-primary, #18a058);
+}
+
+.mail-auto-refresh__track {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--home-border, #e0e0e6);
+  transition: background-color 0.18s ease;
+}
+
+.mail-auto-refresh__thumb {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--home-card, #ffffff);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition: inset-inline-start 0.18s ease;
+}
+
+.mail-auto-refresh.is-active .mail-auto-refresh__track {
+  background: var(--home-primary, #18a058);
+}
+
+.mail-auto-refresh.is-active .mail-auto-refresh__thumb {
+  inset-inline-start: 14px;
+}
+
+.mail-filter-input {
+  width: 220px;
+}
+
+.mail-filter-row {
+  margin-bottom: 10px;
+}
+
+.mail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 360px;
+  padding: 48px 20px;
+  border: 1px dashed var(--home-border, #e0e0e6);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--home-primary, #18a058) 3%, transparent);
+  text-align: center;
+}
+
+.mail-empty__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--home-primary, #18a058) 10%, transparent);
+  color: var(--home-primary, #18a058);
+}
+
+.mail-empty__title {
+  margin: 0;
+  color: var(--home-text, #1f2225);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mail-empty__hint {
+  margin: 0;
+  color: var(--home-text-3, #767c82);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mail-item.n-card {
+  border: 1px solid var(--home-divider, #efeff5);
+  border-radius: 16px;
+  background: var(--home-card, #ffffff);
+  box-shadow: none;
+}
+
+.mail-list-compact :deep(.n-list-item) {
+  transition: background-color 0.15s ease;
+}
+
+@media (max-width: 640px) {
+  .mail-toolbar {
+    padding: 8px 10px;
+  }
+
+  .mail-toolbar__group--end {
+    margin-inline-start: 0;
+  }
+
+  .mail-filter-input {
+    width: 100%;
+  }
+
+  .mail-empty {
+    min-height: 260px;
+    padding: 32px 16px;
+  }
 }
 </style>

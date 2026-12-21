@@ -742,6 +742,7 @@ export const deMessages = {
   "views.common.Login.getNewEmailTip3": "Du kannst eine Domain aus der Dropdown-Liste auswählen.",
   "views.admin.AccountSettings.tip": "Die folgenden Mehrfachauswahlwerte können manuell eingegeben und mit Enter hinzugefügt werden",
   "components.MailBox.emptyInbox": "Dein Posteingang ist leer",
+  "components.MailBox.emptyInboxTip": "Neue Nachrichten werden hier automatisch angezeigt.",
   "views.index.SendMail.fromName": "Dein Name und deine Adresse; Namen leer lassen, um die E-Mail-Adresse zu verwenden",
   "views.admin.SendMail.fromName": "Dein Name und deine Adresse; Namen leer lassen, um die E-Mail-Adresse zu verwenden",
   "components.AddressCredentialModal.passwordOnlyTip": "Melde dich mit dem Postfachpasswort an, um ein Sitzungstoken anzuzeigen.",

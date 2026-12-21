@@ -742,6 +742,7 @@ export const ptBRMessages = {
   "views.common.Login.getNewEmailTip3": "Você pode escolher um domínio na lista suspensa.",
   "views.admin.AccountSettings.tip": "Você pode inserir manualmente os seguintes valores e pressionar Enter para adicioná-los",
   "components.MailBox.emptyInbox": "Sua caixa de entrada está vazia",
+  "components.MailBox.emptyInboxTip": "Novas mensagens aparecerão aqui automaticamente.",
   "views.index.SendMail.fromName": "Seu nome e endereço; deixe o nome em branco para usar o e-mail",
   "views.admin.SendMail.fromName": "Seu nome e endereço; deixe o nome em branco para usar o e-mail",
   "components.AddressCredentialModal.passwordOnlyTip": "Entre com a senha da caixa de e-mail para ver um token de sessão.",

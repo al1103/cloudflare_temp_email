@@ -50,6 +50,7 @@ export const itMessages = {
   "components.MailBox.deleteMailTip": "Sei sicuro di voler eliminare la posta?",
   "components.MailBox.downloadMail": "Scarica Mail",
   "components.MailBox.emptyInbox": "La tua casella di posta è vuota",
+  "components.MailBox.emptyInboxTip": "I nuovi messaggi appariranno qui automaticamente.",
   "components.MailBox.forwardMail": "Avanti",
   "components.MailBox.keywordQueryTip": "Filtro della pagina corrente",
   "components.MailBox.multiAction": "Multi azione",

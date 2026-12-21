@@ -50,6 +50,7 @@ export const arMessages = {
   "components.MailBox.deleteMailTip": "هل تريد حذف الرسالة؟",
   "components.MailBox.downloadMail": "تنزيل الرسالة",
   "components.MailBox.emptyInbox": "صندوق الوارد فارغ",
+  "components.MailBox.emptyInboxTip": "ستظهر الرسائل الجديدة هنا تلقائيًا.",
   "components.MailBox.forwardMail": "إعادة توجيه",
   "components.MailBox.keywordQueryTip": "تصفية الصفحة الحالية",
   "components.MailBox.multiAction": "التحديد المتعدد",

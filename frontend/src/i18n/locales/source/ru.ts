@@ -50,6 +50,7 @@ export const ruMessages = {
   "components.MailBox.deleteMailTip": "Вы уверены, что хотите удалить почту?",
   "components.MailBox.downloadMail": "Скачать Mail",
   "components.MailBox.emptyInbox": "Ваш почтовый ящик пуст",
+  "components.MailBox.emptyInboxTip": "Новые письма будут автоматически отображаться здесь.",
   "components.MailBox.forwardMail": "Вперед",
   "components.MailBox.keywordQueryTip": "Фильтр текущей страницы",
   "components.MailBox.multiAction": "Многозадачность",

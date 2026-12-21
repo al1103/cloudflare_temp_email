@@ -50,6 +50,7 @@ export const zhHantMessages = {
   "components.MailBox.deleteMailTip": "確定要刪除郵件嗎?",
   "components.MailBox.downloadMail": "下載郵件",
   "components.MailBox.emptyInbox": "收件箱為空",
+  "components.MailBox.emptyInboxTip": "新郵件會自動顯示在這裡。",
   "components.MailBox.forwardMail": "轉發",
   "components.MailBox.keywordQueryTip": "過濾當前頁",
   "components.MailBox.multiAction": "多選",
