@@ -16,6 +16,7 @@ import { api } from '../../api'
 import Login from '../common/Login.vue'
 import AccountSettings from './AccountSettings.vue'
 import { processItem } from '../../utils/email-parser'
+import { useHomeThemeStyle } from '../../utils/home-theme'
 import MailContentRenderer from '../../components/MailContentRenderer.vue'
 import AddressSelect from '../../components/AddressSelect.vue'
 import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
@@ -23,6 +24,7 @@ import AutoChangeAddressButton from '../../components/AutoChangeAddressButton.vu
 
 const { jwt, settings, useSimpleIndex, showAddressCredential, openSettings, loading, inboxShowTotal, addressPassword } = useGlobalState()
 const message = useMessage()
+const themeStyle = useHomeThemeStyle()
 
 // 邮件数据
 const currentPage = ref(1)
@@ -181,28 +183,28 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="center">
-        <div v-if="!settings.address">
-            <n-card :bordered="false" embedded>
+    <div class="simple-page" :style="themeStyle">
+        <div v-if="!settings.address" class="simple-auth">
+            <n-card :bordered="false" class="simple-auth__card">
                 <Login />
             </n-card>
         </div>
 
-        <div v-else>
-            <n-card :bordered="false" embedded>
-                <div class="simple-address">
-                    <div class="simple-address__head">
-                        <span class="simple-address__dot"></span>
-                        <span class="simple-address__label">{{ addressT('currentMailbox') }}</span>
+        <div v-else class="simple-main">
+            <div class="simple-hero">
+                <div class="simple-hero__head">
+                    <div class="simple-hero__badge">
+                        <span class="simple-hero__dot"></span>
+                        <span>{{ addressT('currentMailbox') }}</span>
                     </div>
-                    <AddressSelect :showCopy="false" size="medium">
-                        <template #actions>
-                            <AutoChangeAddressButton size="medium" @changed="onAutoAddressChanged" />
-                        </template>
-                    </AddressSelect>
+                    <AutoChangeAddressButton size="medium" @changed="onAutoAddressChanged" />
                 </div>
-                <n-flex justify="center">
-                    <n-button @click="refreshMails" :loading="loading" type="primary" tertiary size="small">
+                <AddressSelect :showCopy="false" size="medium" />
+            </div>
+
+            <div class="simple-toolbar">
+                <n-flex justify="center" :size="[8, 8]" :wrap="true">
+                    <n-button @click="refreshMails" :loading="loading" type="primary" secondary round size="medium">
                         <template #icon>
                             <n-icon>
                                 <RefreshFilled />
@@ -210,7 +212,7 @@ onBeforeUnmount(() => {
                         </template>
                         {{ t('refreshMails') }}
                     </n-button>
-                    <n-button @click="copyAddress" tertiary size="small">
+                    <n-button @click="copyAddress" tertiary round size="medium">
                         <template #icon>
                             <n-icon>
                                 <ContentCopyFilled />
@@ -218,7 +220,7 @@ onBeforeUnmount(() => {
                         </template>
                         {{ t('copyAddress') }}
                     </n-button>
-                    <n-button @click="useSimpleIndex = false" tertiary size="small">
+                    <n-button @click="useSimpleIndex = false" tertiary round size="medium">
                         <template #icon>
                             <n-icon>
                                 <ExitToAppFilled />
@@ -226,7 +228,7 @@ onBeforeUnmount(() => {
                         </template>
                         {{ t('exitSimpleIndex') }}
                     </n-button>
-                    <n-button @click="openAccountSettings" tertiary size="small">
+                    <n-button @click="openAccountSettings" tertiary round size="medium">
                         <template #icon>
                             <n-icon>
                                 <SettingsFilled />
@@ -235,23 +237,23 @@ onBeforeUnmount(() => {
                         {{ t('mailboxSettings') }}
                     </n-button>
                 </n-flex>
-                <div v-if="isFirstPage" style="text-align: center; margin-top: 12px;">
+                <div v-if="isFirstPage" class="simple-refresh-hint">
                     <n-text depth="3" size="12">
                         {{ t('refreshAfter', { msg: Math.max(0, currentAutoRefreshInterval) }) }}
                     </n-text>
                 </div>
-            </n-card>
+            </div>
 
             <!-- 账户设置卡片 -->
-            <n-card v-if="showAccountSettingsCard" ref="accountSettingsCard" :bordered="false" embedded closable
+            <n-card v-if="showAccountSettingsCard" ref="accountSettingsCard" :bordered="false" closable
+                class="simple-panel simple-settings-panel"
                 @close="showAccountSettingsCard = false" :title="t('mailboxSettings')">
                 <AccountSettings />
             </n-card>
 
-            <n-card v-else :bordered="false" embedded style="text-align: start;">
-
-                <div v-if="hasMore === undefined ? totalCount > 1 : (!isFirstPage || hasMore)">
-                    <n-flex justify="space-between">
+            <n-card v-else :bordered="false" class="simple-panel simple-mail-panel">
+                <div v-if="hasMore === undefined ? totalCount > 1 : (!isFirstPage || hasMore)" class="simple-pagination">
+                    <n-flex justify="space-between" align="center">
                         <n-button @click="prevPage" :disabled="!canGoPrev" text size="small">
                             <template #icon>
                                 <n-icon>
@@ -277,7 +279,7 @@ onBeforeUnmount(() => {
                 <div v-if="!currentMail" class="no-mail">
                     <n-empty :description="t('noMails')" />
                 </div>
-                <div v-else>
+                <div v-else class="simple-mail-content">
                     <h3 v-if="mailTranslation?.subject ?? currentMail.subject"
                         :class="{ 'mail-title-unread': openSettings.enableMailReadStatus && currentMail.is_unread === 1 }">
                         {{ mailTranslation?.subject ?? currentMail.subject }}
@@ -298,14 +300,129 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.center {
-    max-width: 800px;
+.simple-page {
+    max-width: 920px;
     margin: 0 auto;
+    padding: 4px 0 24px;
+    text-align: start;
 }
 
-.n-card {
-    margin-top: 20px;
+.simple-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.simple-auth {
+    display: flex;
+    justify-content: center;
+}
+
+.simple-auth__card,
+.simple-panel {
     width: 100%;
+    border-radius: 20px;
+    border: 1px solid var(--home-border, #e0e0e6);
+    background: var(--home-card, #ffffff);
+    box-shadow: var(--home-shadow, 0 1px 2px rgba(0, 0, 0, 0.08));
+}
+
+.simple-auth__card {
+    max-width: 600px;
+}
+
+.simple-hero {
+    padding: 18px 20px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--home-border, #e0e0e6);
+    background: var(--home-card, #ffffff);
+    background:
+        radial-gradient(90% 150% at 0% 0%, color-mix(in srgb, var(--home-primary, #18a058) 13%, transparent) 0%, transparent 56%),
+        linear-gradient(180deg, color-mix(in srgb, var(--home-primary, #18a058) 4%, var(--home-card, #ffffff)) 0%, var(--home-card, #ffffff) 62%);
+    box-shadow: var(--home-shadow, 0 1px 2px rgba(0, 0, 0, 0.08));
+}
+
+.simple-hero__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.simple-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--home-primary, #18a058) 11%, transparent);
+    color: var(--home-primary, #18a058);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.simple-hero__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--home-primary, #18a058);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--home-primary, #18a058) 18%, transparent);
+}
+
+.simple-hero :deep(.address-row) {
+    justify-content: flex-start;
+}
+
+.simple-hero :deep(.address-select) {
+    max-width: none;
+}
+
+.simple-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.simple-refresh-hint {
+    text-align: center;
+}
+
+.simple-panel.n-card {
+    margin-top: 0;
+}
+
+.simple-settings-panel :deep(.n-card-header__main) {
+    font-weight: 700;
+}
+
+.simple-mail-panel {
+    padding: 6px 6px 10px;
+}
+
+.simple-pagination {
+    padding: 10px 10px 4px;
+    border-bottom: 1px solid var(--home-divider, #efeff5);
+}
+
+.simple-mail-content {
+    padding: 4px 10px 8px;
+}
+
+.simple-mail-content h3 {
+    margin: 12px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.no-mail {
+    padding: 32px 0;
 }
 
 .mail-title-unread {
@@ -318,45 +435,18 @@ onBeforeUnmount(() => {
     height: 7px;
     margin-inline-end: 8px;
     border-radius: 50%;
-    background: #2080f0;
+    background: var(--home-info, #2080f0);
     content: '';
     vertical-align: middle;
 }
 
-.simple-address {
-    margin-bottom: 16px;
-    padding: 14px 16px 16px;
-    border-radius: 16px;
-    border: 1px solid var(--n-border-color, #e5e7eb);
-    background: var(--n-color-embedded, #fafafa);
-    background:
-        radial-gradient(120% 150% at 50% 0%, color-mix(in srgb, var(--n-primary-color, #18a058) 14%, transparent) 0%, transparent 58%),
-        var(--n-color-embedded, #fafafa);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 28px -22px color-mix(in srgb, var(--n-primary-color, #18a058) 55%, transparent);
-}
+@media (max-width: 640px) {
+    .simple-hero {
+        padding: 16px;
+    }
 
-.simple-address__head {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.simple-address__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--n-primary-color, #18a058);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--n-primary-color, #18a058) 18%, transparent);
-}
-
-.simple-address__label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--n-text-color-3, #8c8c8c);
+    .simple-hero__head > *:last-child {
+        width: 100%;
+    }
 }
 </style>

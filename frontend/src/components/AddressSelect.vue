@@ -5,10 +5,12 @@ import { useScopedI18n } from '@/i18n/app'
 import { NTag, useMessage } from 'naive-ui'
 import useClipboard from 'vue-clipboard3'
 import { Copy } from '@vicons/fa'
+import { EmailOutlined } from '@vicons/material'
 
 import { useGlobalState } from '../store'
 import { api } from '../api'
 import { decodeAddressToken } from '../utils/local-address-cache'
+import { useHomeThemeStyle } from '../utils/home-theme'
 
 const props = defineProps({
     showCopy: {
@@ -23,6 +25,7 @@ const props = defineProps({
 
 const message = useMessage()
 const { toClipboard } = useClipboard()
+const themeStyle = useHomeThemeStyle()
 
 const {
     jwt, settings, userJwt, isTelegram, openSettings, telegramApp, showUserMailboxes
@@ -221,12 +224,16 @@ watch([userJwt, isTelegram, showUserMailboxes, jwt, localAddressCache, () => set
 </script>
 
 <template>
-    <n-flex class="address-row" align="center" justify="center" :wrap="true">
+    <n-flex class="address-row" align="center" justify="center" :wrap="true" :style="themeStyle">
         <n-select v-model:value="addressValue" :options="addressOptions" :size="size" :render-label="renderLabel" filterable
             :loading="addressLoading" :placeholder="formatAddressLabel(settings.address) || t('selectMailbox')" @update:value="onAddressChange"
-            class="address-select" />
+            class="address-select">
+            <template #prefix>
+                <n-icon :component="EmailOutlined" class="address-select__icon" />
+            </template>
+        </n-select>
         <slot name="actions" />
-        <n-button v-if="showCopy" class="address-copy" @click="copy" :size="size" tertiary type="primary">
+        <n-button v-if="showCopy" class="address-copy" @click="copy" :size="size" round secondary type="primary">
             <n-icon :component="Copy" /> {{ t('copy') }}
         </n-button>
     </n-flex>
@@ -240,8 +247,12 @@ watch([userJwt, isTelegram, showUserMailboxes, jwt, localAddressCache, () => set
 
 .address-select {
     min-width: 220px;
-    max-width: 460px;
+    max-width: 520px;
     flex: 1 1 220px;
+}
+
+.address-select__icon {
+    color: var(--home-primary, #18a058);
 }
 
 .address-select :deep(.n-base-selection),
@@ -250,13 +261,13 @@ watch([userJwt, isTelegram, showUserMailboxes, jwt, localAddressCache, () => set
 }
 
 .address-select :deep(.n-base-selection) {
-    transition: box-shadow 0.18s ease;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .address-select :deep(.n-base-selection:hover),
 .address-select :deep(.n-base-selection--focus) {
     box-shadow: 0 0 0 3px rgba(24, 160, 88, 0.16);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--n-primary-color, #18a058) 16%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--home-primary, #18a058) 16%, transparent);
 }
 
 .address-copy {

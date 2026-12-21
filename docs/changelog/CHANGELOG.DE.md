@@ -19,6 +19,7 @@
 
 ### Neue Funktionen
 
+- feat: |Frontend| Startseite neu gestaltet mit theme-fähigen Karten, Postfach-Hero-Leiste, pillenförmigen Tabs, überarbeitetem Header und Footer sowie korrigierter Hell-/Dunkel-Farbdarstellung in Adressleiste und Einfachmodus.
 - feat: |Frontend| Postfach-Umschalter und die Schaltfläche „Neues Postfach“ direkt in der Adressleiste und im einfachen Modus anzeigen; ein Klick erstellt eine zufällige Adresse, wechselt zu ihr und bindet sie gegebenenfalls an den angemeldeten Benutzer.
 - feat: |i18n| Vietnamesisch (`vi`) für die Benutzeroberfläche, Worker-Meldungen, Telegram sowie KI-gestützte E-Mail-Zusammenfassungen und -Übersetzungen hinzufügen.
 - feat: |Frontend| Frontend miuix_frontend hinzufügen.

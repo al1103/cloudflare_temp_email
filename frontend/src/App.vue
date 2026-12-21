@@ -1,6 +1,7 @@
 <script setup>
 import {
   darkTheme,
+  lightTheme,
 } from 'naive-ui'
 import { computed, onMounted, watchEffect } from 'vue'
 import { useHead } from '@unhead/vue'
@@ -19,6 +20,33 @@ import { APP_CONFIG } from './config'
 const {
   isDark, loading, useSideMargin, telegramApp, isTelegram
 } = useGlobalState()
+// App.vue renders the n-config-provider, so useThemeVars() cannot see it yet;
+// derive the page-level CSS variables directly from the selected built-in theme.
+const appThemeStyle = computed(() => {
+  const common = (isDark.value ? darkTheme : lightTheme).common
+  return {
+    '--home-primary': common.primaryColor,
+    '--home-primary-hover': common.primaryColorHover,
+    '--home-primary-pressed': common.primaryColorPressed,
+    '--home-primary-suppl': common.primaryColorSuppl,
+    '--home-info': common.infoColor,
+    '--home-success': common.successColor,
+    '--home-warning': common.warningColor,
+    '--home-error': common.errorColor,
+    '--home-bg': common.bodyColor,
+    '--home-card': common.cardColor,
+    '--home-action': common.actionColor,
+    '--home-hover': common.hoverColor,
+    '--home-border': common.borderColor,
+    '--home-divider': common.dividerColor,
+    '--home-text': common.textColor1,
+    '--home-text-2': common.textColor2,
+    '--home-text-3': common.textColor3,
+    '--home-shadow': common.boxShadow1,
+    '--home-shadow-lg': common.boxShadow2,
+    '--home-modal': common.modalColor,
+  }
+})
 const adClient = APP_CONFIG.GOOGLE_AD_CLIENT;
 const adSlot = APP_CONFIG.GOOGLE_AD_SLOT;
 const { locale } = useI18n({ useScope: 'global' });
@@ -108,7 +136,7 @@ onMounted(async () => {
               </div>
             </n-gi>
             <n-gi :span="!showSideMargin ? gridMaxCols : (gridMaxCols - 2)">
-              <div class="main">
+              <div class="main" :style="appThemeStyle">
                 <n-space vertical>
                   <n-layout style="min-height: 80vh;">
                     <Header />
@@ -163,6 +191,14 @@ html:lang(ar) body {
 .main {
   height: 100vh;
   text-align: center;
+  background: var(--home-bg, #ffffff);
+  background:
+    radial-gradient(60% 42% at 50% 0%, color-mix(in srgb, var(--home-primary, #18a058) 7%, transparent) 0%, transparent 70%),
+    var(--home-bg, #ffffff);
+}
+
+.main :deep(.n-layout) {
+  background: transparent;
 }
 
 .n-grid {

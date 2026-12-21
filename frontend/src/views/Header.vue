@@ -14,6 +14,7 @@ import { Envelope, GithubAlt, Language, User } from '@vicons/fa'
 import { useGlobalState } from '../store'
 import { api } from '../api'
 import { getRouterPathWithLang, hashPassword } from '../utils'
+import { useHomeThemeStyle } from '../utils/home-theme'
 import { DEFAULT_LOCALE, isSupportedLocale, replaceLocaleInFullPath } from '../i18n/utils'
 import { getLocaleLabel, SUPPORTED_LOCALES } from '../i18n/locale-registry'
 import Turnstile from '../components/Turnstile.vue'
@@ -29,6 +30,7 @@ const {
 const route = useRoute()
 const router = useRouter()
 const isMobile = useIsMobile()
+const themeStyle = useHomeThemeStyle()
 
 const showMobileMenu = ref(false)
 const menuValue = computed(() => {
@@ -246,7 +248,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div>
+    <div class="site-header" :style="themeStyle">
         <n-page-header>
             <template #title>
                 <h3>{{ openSettings.title || t('title') }}</h3>
@@ -331,13 +333,35 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.header-logo {
-    margin-inline-start: 10px;
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--home-border, #e0e0e6);
+    background: var(--home-bg, #ffffff);
+    background: color-mix(in srgb, var(--home-bg, #ffffff) 86%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
-:deep(.n-page-header) {
+.site-header :deep(.n-page-header) {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 16px;
     align-items: center;
     flex-wrap: nowrap;
+}
+
+.site-header :deep(.n-page-header__title h3) {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.header-logo {
+    margin-inline-start: 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 :deep(.n-page-header__main) {
@@ -470,17 +494,13 @@ onMounted(async () => {
 }
 
 @media (width < 768px) {
-    :deep(.n-page-header) {
+    .site-header :deep(.n-page-header) {
         padding-inline: 16px;
-    }
-
-    .header-logo {
-        margin-inline-start: 0;
     }
 }
 
 @media (max-width: 640px) {
-    :deep(.n-page-header) {
+    .site-header :deep(.n-page-header) {
         padding-block: 10px;
     }
 

@@ -10,10 +10,10 @@ const { t } = useScopedI18n('views.Footer')
 </script>
 
 <template>
-    <div>
+    <div class="site-footer">
         <n-divider class="footer-divider" />
-        <div style="text-align: center; padding: 20px">
-            <n-space justify="center">
+        <div class="footer-inner">
+            <n-space justify="center" align="center">
                 <n-text depth="3">
                     {{ t('copyright') }} © 2023-{{ new Date().getFullYear() }}
                 </n-text>
@@ -28,7 +28,14 @@ const { t } = useScopedI18n('views.Footer')
 
 <style scoped>
 .footer-divider {
-    margin: 0;
-    padding: 0 var(--x-padding);
+    margin: 24px auto 0;
+    max-width: 1320px;
+    padding: 0 16px;
+}
+
+.footer-inner {
+    text-align: center;
+    padding: 18px 16px 24px;
+    font-size: 13px;
 }
 </style>

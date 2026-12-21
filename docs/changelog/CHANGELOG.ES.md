@@ -19,6 +19,7 @@
 
 ### Novedades
 
+- feat: |Frontend| Rediseño de la página de inicio con tarjetas adaptadas al tema, barra destacada del buzón, pestañas tipo píldora, encabezado y pie renovados, y corrección de colores en modo claro/oscuro en la barra de direcciones y el modo simple.
 - feat: |Frontend| Mostrar el selector de buzón y el botón «Nuevo buzón» directamente en la barra de direcciones y en el modo simple; al hacer clic se genera una dirección aleatoria, se cambia a ella y se vincula al usuario que haya iniciado sesión cuando corresponda.
 - feat: |i18n| Añadir vietnamita (`vi`) a la interfaz, los mensajes del Worker, Telegram y los resúmenes y traducciones de correos con IA.
 - feat: |Frontend| Añadir el frontend miuix_frontend.

@@ -8,6 +8,7 @@ import Turnstile from './Turnstile.vue'
 import { useGlobalState } from '../store'
 import { api } from '../api'
 import { applyCreatedAddress, canCreateNewAddress, createRandomAddress } from '../utils/address-auto-create'
+import { useHomeThemeStyle } from '../utils/home-theme'
 
 const props = defineProps({
     size: {
@@ -28,6 +29,7 @@ const emit = defineEmits(['changed'])
 
 const message = useMessage()
 const { t } = useScopedI18n('components.AutoChangeAddress')
+const themeStyle = useHomeThemeStyle()
 
 const {
     jwt, settings, openSettings, userSettings, userJwt, addressPassword,
@@ -123,7 +125,7 @@ watch(showTurnstile, (show) => {
 <template>
     <template v-if="canAutoCreate">
         <n-button class="auto-change-address" :size="props.size" :tertiary="props.tertiary" :type="props.type"
-            round strong :loading="loading" @click="onClick">
+            round strong :loading="loading" :style="themeStyle" @click="onClick">
             <template #icon>
                 <n-icon :component="SyncAlt" class="auto-change-address__icon" />
             </template>
@@ -145,13 +147,14 @@ watch(showTurnstile, (show) => {
     flex: 0 0 auto;
     white-space: nowrap;
     box-shadow: 0 6px 16px -8px rgba(24, 160, 88, 0.55);
-    box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--n-primary-color, #18a058) 70%, transparent);
+    box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--home-primary, #18a058) 70%, transparent);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .auto-change-address:not(:disabled):hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--n-primary-color, #18a058) 80%, transparent);
+    box-shadow: 0 10px 20px -10px rgba(24, 160, 88, 0.65);
+    box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--home-primary, #18a058) 80%, transparent);
 }
 
 .auto-change-address:not(:disabled):active {
