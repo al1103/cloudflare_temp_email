@@ -10,7 +10,8 @@ export const useGlobalState = createGlobalState(
         const toggleDark = useToggle(isDark)
         const loading = ref(false);
         const announcement = useLocalStorage('announcement', '');
-        const useSimpleIndex = useLocalStorage('useSimpleIndex', false);
+        // New key so existing visitors pick up the new Simple Mode default once.
+        const useSimpleIndex = useLocalStorage('useSimpleIndexV2', true);
         const openSettings = ref({
             fetched: false,
             title: '',

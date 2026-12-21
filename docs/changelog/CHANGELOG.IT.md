@@ -50,6 +50,7 @@
 - docs: |Docs| Aggiungere al README e alla guida rapida una richiesta da copiare per la distribuzione con un agente IA.
 - style: |Frontend| Riorganizza la barra degli strumenti della casella di posta in controlli raggruppati (interruttore di aggiornamento automatico etichettato, pulsanti con icona e campo di ricerca) e semplifica lo stato di casella vuota.
 - ci: |CI/CD| Distribuisce automaticamente il frontend su push verso `main` e pull request (branch di anteprima `pr-<numero>`), distribuisce il Worker quando cambiano `worker/`, `frontend/` o `pages/` su `main`, ed esegue test unitari e build di produzione prima di ogni distribuzione.
+- feat: |Frontend| Usa la modalità semplice e il vietnamita per impostazione predefinita alla prima visita; la vecchia impostazione `VITE_DEFAULT_LANG` non cambia più la lingua predefinita.
 
 ## v1.15.0
 

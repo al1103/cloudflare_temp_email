@@ -50,6 +50,7 @@
 - docs: |Docs| Añadir una instrucción copiable para desplegar con un agente de IA al README y a la guía de inicio rápido.
 - style: |Frontend| Reorganiza la barra de herramientas de la bandeja de entrada en controles agrupados con interruptor de actualización automática etiquetado, botones con icono y campo de búsqueda, y simplifica el estado de bandeja vacía.
 - ci: |CI/CD| Despliega automáticamente el frontend al hacer push a `main` y en pull requests (rama de vista previa `pr-<número>`), despliega el Worker cuando cambian `worker/`, `frontend/` o `pages/` en `main`, y ejecuta pruebas unitarias y compilación de producción antes de cada despliegue.
+- feat: |Frontend| Usa el modo simple y el vietnamita por defecto en la primera visita; la configuración heredada `VITE_DEFAULT_LANG` ya no cambia el idioma predeterminado.
 
 ## v1.15.0
 

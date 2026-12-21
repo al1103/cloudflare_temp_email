@@ -50,6 +50,7 @@
 - docs: |Docs| Ajouter une consigne de déploiement avec un agent IA à copier depuis le README et le guide de démarrage rapide.
 - style: |Frontend| Réorganise la barre d'outils de la boîte de réception en groupes de contrôles arrondis (bascule d'actualisation automatique étiquetée, boutons icônes, champ de recherche) et simplifie l'état de boîte vide.
 - ci: |CI/CD| Déploie automatiquement le frontend lors des pushes sur `main` et des pull requests (branche d'aperçu `pr-<numéro>`), déploie le Worker lorsque `worker/`, `frontend/` ou `pages/` changent sur `main`, et exécute les tests unitaires et le build de production avant chaque déploiement.
+- feat: |Frontend| Utilise le mode simple et le vietnamien par défaut à la première visite ; l'ancien réglage `VITE_DEFAULT_LANG` ne modifie plus la langue par défaut.
 
 ## v1.15.0
 

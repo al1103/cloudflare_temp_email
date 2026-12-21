@@ -50,6 +50,7 @@
 - docs: |Docs| Add a copyable AI agent deployment prompt to the README and Quick Start.
 - style: |Frontend| Rework the inbox toolbar into grouped pills with a labeled auto-refresh toggle, icon buttons, and a search field, and simplify the empty-inbox state.
 - ci: |CI/CD| Auto-deploy the frontend on pushes to `main` and on pull requests (preview branch `pr-<number>`), auto-deploy the Worker on `main` changes to `worker/`, `frontend/`, or `pages/`, and run unit tests plus a production build before every deploy.
+- feat: |Frontend| Default to Simple Mode and Vietnamese on first visit; the legacy `VITE_DEFAULT_LANG` setting no longer changes the default language.
 
 ## v1.15.0
 
