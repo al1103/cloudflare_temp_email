@@ -156,6 +156,7 @@ export const viMessages = {
   "components.AutoChangeAddress.disabled": "Trang này không cho phép tạo mail mới",
   "components.AutoChangeAddress.turnstileRequired": "Vui lòng hoàn tất xác minh trước",
   "components.AddressSelect.selectMailbox": "Chọn hộp thư",
+  "components.AddressSelect.currentMailbox": "Hộp thư hiện tại",
   "views.user.AddressManagement.address": "Hộp thư",
   "views.index.TelegramAddress.address": "Địa chỉ",
   "views.admin.SenderAccess.address": "Địa chỉ email",

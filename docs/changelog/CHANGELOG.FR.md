@@ -43,6 +43,7 @@
 
 ### Améliorations
 
+- feat: |Frontend| Amélioration du sélecteur de boîte aux lettres et du bouton de changement en un clic : mise en page en carte, contrôles arrondis, retour au survol et adaptation mobile.
 - perf: |Boîte de réception| La boîte principale et le mode simple ne comptent pas les messages par défaut. Activez « Afficher le nombre total de pages » dans Apparence pour utiliser le total pour la pagination.
 - docs: |Docs| Ajouter une présentation et un guide de déploiement de l’interface Miuix à trois volets.
 - docs: |Docs| Ajouter une consigne de déploiement avec un agent IA à copier depuis le README et le guide de démarrage rapide.

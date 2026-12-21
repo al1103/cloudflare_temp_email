@@ -16,7 +16,7 @@ const props = defineProps({
     },
     tertiary: {
         type: Boolean,
-        default: true,
+        default: false,
     },
     type: {
         type: String,
@@ -123,16 +123,16 @@ watch(showTurnstile, (show) => {
 <template>
     <template v-if="canAutoCreate">
         <n-button class="auto-change-address" :size="props.size" :tertiary="props.tertiary" :type="props.type"
-            :loading="loading" @click="onClick">
+            round strong :loading="loading" @click="onClick">
             <template #icon>
-                <n-icon :component="SyncAlt" />
+                <n-icon :component="SyncAlt" class="auto-change-address__icon" />
             </template>
             {{ t('button') }}
         </n-button>
         <n-modal v-model:show="showTurnstile" preset="card" :title="t('title')" style="max-width: 480px;">
             <n-flex vertical align="center" :size="16">
                 <Turnstile ref="turnstileRef" v-model:value="cfToken" />
-                <n-button type="primary" :loading="loading" :disabled="!cfToken" @click="confirmTurnstile">
+                <n-button type="primary" round strong :loading="loading" :disabled="!cfToken" @click="confirmTurnstile">
                     {{ t('confirm') }}
                 </n-button>
             </n-flex>
@@ -144,5 +144,25 @@ watch(showTurnstile, (show) => {
 .auto-change-address {
     flex: 0 0 auto;
     white-space: nowrap;
+    box-shadow: 0 6px 16px -8px rgba(24, 160, 88, 0.55);
+    box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--n-primary-color, #18a058) 70%, transparent);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auto-change-address:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--n-primary-color, #18a058) 80%, transparent);
+}
+
+.auto-change-address:not(:disabled):active {
+    transform: translateY(0);
+}
+
+.auto-change-address__icon {
+    transition: transform 0.35s ease;
+}
+
+.auto-change-address:not(:disabled):hover .auto-change-address__icon {
+    transform: rotate(180deg);
 }
 </style>

@@ -240,12 +240,34 @@ watch([userJwt, isTelegram, showUserMailboxes, jwt, localAddressCache, () => set
 
 .address-select {
     min-width: 220px;
-    max-width: 420px;
+    max-width: 460px;
     flex: 1 1 220px;
+}
+
+.address-select :deep(.n-base-selection),
+.address-copy {
+    border-radius: 999px;
+}
+
+.address-select :deep(.n-base-selection) {
+    transition: box-shadow 0.18s ease;
+}
+
+.address-select :deep(.n-base-selection:hover),
+.address-select :deep(.n-base-selection--focus) {
+    box-shadow: 0 0 0 3px rgba(24, 160, 88, 0.16);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--n-primary-color, #18a058) 16%, transparent);
 }
 
 .address-copy {
     flex: 0 0 auto;
     white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .address-select {
+        flex-basis: 100%;
+        max-width: none;
+    }
 }
 </style>

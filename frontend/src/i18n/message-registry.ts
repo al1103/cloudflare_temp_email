@@ -350,6 +350,10 @@ export const MESSAGE_REGISTRY = {
       "en": "Select Mailbox",
       "zh": "选择邮箱"
     },
+    "currentMailbox": {
+      "en": "Current Mailbox",
+      "zh": "当前邮箱"
+    },
     "copied": {
       "en": "Copied",
       "zh": "已复制"

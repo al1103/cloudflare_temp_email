@@ -123,6 +123,7 @@ export const zhHantMessages = {
   "components.AutoChangeAddress.disabled": "目前站點未開放建立新郵箱",
   "components.AutoChangeAddress.turnstileRequired": "請先完成人機驗證",
   "components.AddressSelect.selectMailbox": "選擇郵箱",
+  "components.AddressSelect.currentMailbox": "目前郵箱",
   "components.AddressSelect.copied": "已複製",
   "components.AddressSelect.copy": "複製",
   "components.AddressSelect.localAddresses": "本地郵箱地址",

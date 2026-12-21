@@ -123,6 +123,7 @@ export const ruMessages = {
   "components.AutoChangeAddress.disabled": "Создание новых почтовых ящиков недоступно на этом сайте",
   "components.AutoChangeAddress.turnstileRequired": "Сначала пройдите проверку",
   "components.AddressSelect.selectMailbox": "Выберите Mailbox",
+  "components.AddressSelect.currentMailbox": "Текущий почтовый ящик",
   "components.AddressSelect.copied": "Копирован",
   "components.AddressSelect.copy": "Копия",
   "components.AddressSelect.localAddresses": "Местные адреса электронной почты",

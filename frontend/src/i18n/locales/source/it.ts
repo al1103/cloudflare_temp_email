@@ -123,6 +123,7 @@ export const itMessages = {
   "components.AutoChangeAddress.disabled": "La creazione di nuove caselle non è disponibile su questo sito",
   "components.AutoChangeAddress.turnstileRequired": "Completa prima la verifica",
   "components.AddressSelect.selectMailbox": "Selezionare Mailbox",
+  "components.AddressSelect.currentMailbox": "Casella di posta attuale",
   "components.AddressSelect.copied": "Copiuto",
   "components.AddressSelect.copy": "Copia",
   "components.AddressSelect.localAddresses": "Indirizzo e-mail locale",

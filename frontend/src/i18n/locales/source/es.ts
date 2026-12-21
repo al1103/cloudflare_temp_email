@@ -156,6 +156,7 @@ export const esMessages = {
   "components.AutoChangeAddress.disabled": "La creación de nuevos buzones no está disponible en este sitio",
   "components.AutoChangeAddress.turnstileRequired": "Primero completa la verificación",
   "components.AddressSelect.selectMailbox": "Seleccionar buzón",
+  "components.AddressSelect.currentMailbox": "Buzón actual",
   "views.user.AddressManagement.address": "Dirección",
   "views.index.TelegramAddress.address": "Dirección",
   "views.admin.SenderAccess.address": "Dirección",

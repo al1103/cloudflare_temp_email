@@ -43,6 +43,7 @@
 
 ### Melhorias
 
+- feat: |Frontend| Melhora o seletor de caixa de correio e o botão de troca em um clique com layout em cartão, controles arredondados, feedback ao passar o mouse e adaptação para celular.
 - perf: |Caixa de entrada| A caixa de entrada principal e o modo simples não contam os e-mails por padrão. Ative “Mostrar o total de páginas” em Aparência para usar o total na paginação.
 - docs: |Docs| Adicionar uma introdução e um guia de implantação da interface de três painéis do Miuix.
 - docs: |Docs| Adicionar ao README e ao guia de início rápido uma instrução copiável para implantar com um agente de IA.

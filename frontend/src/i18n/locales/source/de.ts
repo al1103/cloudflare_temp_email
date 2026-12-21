@@ -156,6 +156,7 @@ export const deMessages = {
   "components.AutoChangeAddress.disabled": "Das Erstellen neuer Postfächer ist auf dieser Seite nicht verfügbar",
   "components.AutoChangeAddress.turnstileRequired": "Bitte zuerst die Verifizierung abschließen",
   "components.AddressSelect.selectMailbox": "Postfach auswählen",
+  "components.AddressSelect.currentMailbox": "Aktuelles Postfach",
   "views.user.AddressManagement.address": "Adresse",
   "views.index.TelegramAddress.address": "Adresse",
   "views.admin.SenderAccess.address": "Adresse",

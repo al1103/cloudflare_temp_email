@@ -43,6 +43,7 @@
 
 ### Miglioramenti
 
+- feat: |Frontend| Migliorati il selettore della casella e il pulsante di cambio con un clic: layout a scheda, controlli arrotondati, feedback al passaggio del mouse e adattamento mobile.
 - perf: |Casella di posta| La casella principale e la modalità semplice non contano i messaggi per impostazione predefinita. Per usare il conteggio nella paginazione, attiva «Mostra il numero totale di pagine» in Aspetto.
 - docs: |Docs| Aggiungere una panoramica e una guida alla distribuzione dell’interfaccia Miuix a tre riquadri.
 - docs: |Docs| Aggiungere al README e alla guida rapida una richiesta da copiare per la distribuzione con un agente IA.

@@ -156,6 +156,7 @@ export const jaMessages = {
   "components.AutoChangeAddress.disabled": "このサイトでは新しいメールボックスを作成できません",
   "components.AutoChangeAddress.turnstileRequired": "先に認証を完了してください",
   "components.AddressSelect.selectMailbox": "メールボックスを選択",
+  "components.AddressSelect.currentMailbox": "現在のメールボックス",
   "views.user.AddressManagement.address": "アドレス",
   "views.index.TelegramAddress.address": "アドレス",
   "views.admin.SenderAccess.address": "アドレス",

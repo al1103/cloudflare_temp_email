@@ -123,6 +123,7 @@ export const arMessages = {
   "components.AutoChangeAddress.disabled": "إنشاء صناديق بريد جديدة غير متاح على هذا الموقع",
   "components.AutoChangeAddress.turnstileRequired": "يرجى إكمال التحقق أولاً",
   "components.AddressSelect.selectMailbox": "تحديد صندوق البريد",
+  "components.AddressSelect.currentMailbox": "صندوق البريد الحالي",
   "components.AddressSelect.copied": "تم النسخ",
   "components.AddressSelect.copy": "نسخ",
   "components.AddressSelect.localAddresses": "عناوين البريد الإلكتروني المحلية",

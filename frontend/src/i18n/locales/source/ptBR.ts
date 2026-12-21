@@ -156,6 +156,7 @@ export const ptBRMessages = {
   "components.AutoChangeAddress.disabled": "A criação de novas caixas de correio não está disponível neste site",
   "components.AutoChangeAddress.turnstileRequired": "Conclua a verificação primeiro",
   "components.AddressSelect.selectMailbox": "Selecionar caixa de correio",
+  "components.AddressSelect.currentMailbox": "Caixa de correio atual",
   "views.user.AddressManagement.address": "Endereço",
   "views.index.TelegramAddress.address": "Endereço",
   "views.admin.SenderAccess.address": "Endereço",

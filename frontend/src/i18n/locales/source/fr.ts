@@ -123,6 +123,7 @@ export const frMessages = {
   "components.AutoChangeAddress.disabled": "La création de nouvelles boîtes aux lettres n'est pas disponible sur ce site",
   "components.AutoChangeAddress.turnstileRequired": "Veuillez d'abord terminer la vérification",
   "components.AddressSelect.selectMailbox": "Sélectionner la boîte aux lettres",
+  "components.AddressSelect.currentMailbox": "Boîte aux lettres actuelle",
   "components.AddressSelect.copied": "Copié",
   "components.AddressSelect.copy": "Copier",
   "components.AddressSelect.localAddresses": "Adresses e-mail locales",

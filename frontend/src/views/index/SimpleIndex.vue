@@ -38,6 +38,7 @@ const currentAutoRefreshInterval = ref(60)
 const timer = ref(null)
 
 const { t } = useScopedI18n('views.index.SimpleIndex')
+const { t: addressT } = useScopedI18n('components.AddressSelect')
 
 const onAutoAddressChanged = async () => {
     currentPage.value = 1
@@ -189,10 +190,14 @@ onBeforeUnmount(() => {
 
         <div v-else>
             <n-card :bordered="false" embedded>
-                <div style="text-align: center; margin-bottom: 16px; font-size: 18px;">
-                    <AddressSelect :showCopy="false" size="small">
+                <div class="simple-address">
+                    <div class="simple-address__head">
+                        <span class="simple-address__dot"></span>
+                        <span class="simple-address__label">{{ addressT('currentMailbox') }}</span>
+                    </div>
+                    <AddressSelect :showCopy="false" size="medium">
                         <template #actions>
-                            <AutoChangeAddressButton @changed="onAutoAddressChanged" />
+                            <AutoChangeAddressButton size="medium" @changed="onAutoAddressChanged" />
                         </template>
                     </AddressSelect>
                 </div>
@@ -316,5 +321,42 @@ onBeforeUnmount(() => {
     background: #2080f0;
     content: '';
     vertical-align: middle;
+}
+
+.simple-address {
+    margin-bottom: 16px;
+    padding: 14px 16px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--n-border-color, #e5e7eb);
+    background: var(--n-color-embedded, #fafafa);
+    background:
+        radial-gradient(120% 150% at 50% 0%, color-mix(in srgb, var(--n-primary-color, #18a058) 14%, transparent) 0%, transparent 58%),
+        var(--n-color-embedded, #fafafa);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 28px -22px color-mix(in srgb, var(--n-primary-color, #18a058) 55%, transparent);
+}
+
+.simple-address__head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.simple-address__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--n-primary-color, #18a058);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--n-primary-color, #18a058) 18%, transparent);
+}
+
+.simple-address__label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--n-text-color-3, #8c8c8c);
 }
 </style>

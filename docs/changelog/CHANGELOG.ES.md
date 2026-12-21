@@ -43,6 +43,7 @@
 
 ### Mejoras
 
+- feat: |Frontend| Mejora el selector de buzón y el botón de cambio en un clic con diseño de tarjeta, controles redondeados, respuesta al pasar el cursor y adaptación móvil.
 - perf: |Buzón| La bandeja principal y el modo simple omiten el recuento por defecto. Activa «Mostrar el total de páginas» en Apariencia para usar el recuento en la paginación.
 - docs: |Docs| Añadir una introducción y una guía de despliegue de la interfaz de tres paneles de Miuix.
 - docs: |Docs| Añadir una instrucción copiable para desplegar con un agente de IA al README y a la guía de inicio rápido.
