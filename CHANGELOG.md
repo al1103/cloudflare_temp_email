@@ -19,6 +19,7 @@
 
 ### Features
 
+- feat: |Frontend| Show the mailbox switcher and a one-click "New Mailbox" button directly in the address bar and Simple Mode; clicking it generates a random address, switches to it, and binds it to the signed-in user when applicable.
 - feat: |i18n| Add Vietnamese (`vi`) to the interface, Worker messages, Telegram, and AI email summaries and translations.
 - feat: |Frontend| Add the miuix_frontend frontend.
 - feat: |Admin| Set the random letter count and a custom prefix when creating one or multiple mailboxes.

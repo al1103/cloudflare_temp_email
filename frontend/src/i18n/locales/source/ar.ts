@@ -116,6 +116,12 @@ export const arMessages = {
   "components.SendBox.showCode": "إظهار البيانات الوصفية أو إخفاؤها",
   "components.SendBox.success": "تم بنجاح",
   "components.SendBox.unselectAll": "إلغاء تحديد الكل",
+  "components.AutoChangeAddress.button": "بريد جديد",
+  "components.AutoChangeAddress.title": "التبديل إلى بريد إلكتروني جديد",
+  "components.AutoChangeAddress.confirm": "تأكيد",
+  "components.AutoChangeAddress.success": "تم التبديل إلى بريد إلكتروني جديد",
+  "components.AutoChangeAddress.disabled": "إنشاء صناديق بريد جديدة غير متاح على هذا الموقع",
+  "components.AutoChangeAddress.turnstileRequired": "يرجى إكمال التحقق أولاً",
   "components.AddressSelect.selectMailbox": "تحديد صندوق البريد",
   "components.AddressSelect.copied": "تم النسخ",
   "components.AddressSelect.copy": "نسخ",
@@ -904,4 +910,5 @@ export const arMessages = {
   "views.admin.Webhook.save": "حفظ",
   "views.admin.Webhook.successTip": "تم بنجاح",
   "views.admin.Webhook.webhookAllowList": "قائمة السماح لـ Webhook (أدخل عنوان البريد الإلكتروني المسموح له باستخدام Webhook، ثم اضغط Enter)",
-  "views.common.AdminContact.adminContact": "إذا احتجت إلى مساعدة، يرجى التواصل مع المسؤول ({msg})",}
+  "views.common.AdminContact.adminContact": "إذا احتجت إلى مساعدة، يرجى التواصل مع المسؤول ({msg})",
+}

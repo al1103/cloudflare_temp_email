@@ -19,6 +19,7 @@
 
 ### Fonctionnalités
 
+- feat: |Frontend| Afficher le sélecteur de boîte aux lettres et le bouton « Nouvelle boîte » directement dans la barre d'adresse et en mode simple ; un clic génère une adresse aléatoire, bascule vers celle-ci et la lie à l'utilisateur connecté le cas échéant.
 - feat: |i18n| Ajouter le vietnamien (`vi`) à l’interface, aux messages du Worker, à Telegram ainsi qu’aux résumés et traductions d’e-mails par IA.
 - feat: |Frontend| Ajouter le frontend miuix_frontend.
 - feat: |Administration| Définir la longueur du nom aléatoire et un préfixe personnalisé lors de la création individuelle ou par lot de boîtes aux lettres.

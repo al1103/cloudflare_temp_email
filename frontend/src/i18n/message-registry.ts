@@ -367,6 +367,32 @@ export const MESSAGE_REGISTRY = {
       "zh": "已绑定邮箱"
     }
   },
+  "components.AutoChangeAddress": {
+    "button": {
+      "en": "New Mailbox",
+      "zh": "换一个邮箱"
+    },
+    "title": {
+      "en": "Switch to a New Mailbox",
+      "zh": "换一个新邮箱"
+    },
+    "confirm": {
+      "en": "Confirm",
+      "zh": "确认"
+    },
+    "success": {
+      "en": "Switched to a new mailbox",
+      "zh": "已切换到新邮箱"
+    },
+    "disabled": {
+      "en": "Creating new mailboxes is not available on this site",
+      "zh": "当前站点未开放创建新邮箱"
+    },
+    "turnstileRequired": {
+      "en": "Please complete the verification first",
+      "zh": "请先完成人机验证"
+    }
+  },
   "components.AddressCredentialModal": {
     "passwordOnlyTip": {
       "en": "Sign in with the mailbox password to view a session token.",

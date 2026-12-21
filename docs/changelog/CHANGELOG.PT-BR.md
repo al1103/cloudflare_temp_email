@@ -19,6 +19,7 @@
 
 ### Novos recursos
 
+- feat: |Frontend| Exibir o seletor de caixa de correio e o botão «Nova caixa» diretamente na barra de endereço e no modo simples; ao clicar, gera um endereço aleatório, troca para ele e o vincula ao usuário conectado quando aplicável.
 - feat: |i18n| Adicionar suporte ao vietnamita (`vi`) na interface, nas mensagens do Worker, no Telegram e nos resumos e traduções de e-mails com IA.
 - feat: |Frontend| Adicionar o frontend miuix_frontend.
 - feat: |Administração| Defina a quantidade de letras aleatórias e um prefixo personalizado ao criar uma ou várias caixas de correio.

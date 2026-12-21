@@ -19,6 +19,7 @@
 
 ### Neue Funktionen
 
+- feat: |Frontend| Postfach-Umschalter und die Schaltfläche „Neues Postfach“ direkt in der Adressleiste und im einfachen Modus anzeigen; ein Klick erstellt eine zufällige Adresse, wechselt zu ihr und bindet sie gegebenenfalls an den angemeldeten Benutzer.
 - feat: |i18n| Vietnamesisch (`vi`) für die Benutzeroberfläche, Worker-Meldungen, Telegram sowie KI-gestützte E-Mail-Zusammenfassungen und -Übersetzungen hinzufügen.
 - feat: |Frontend| Frontend miuix_frontend hinzufügen.
 - feat: |Verwaltung| Lege beim Erstellen einzelner oder mehrerer Postfächer die Anzahl zufälliger Buchstaben und ein benutzerdefiniertes Präfix fest.

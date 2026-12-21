@@ -19,6 +19,7 @@
 
 ### Funzionalità
 
+- feat: |Frontend| Mostra il selettore della casella e il pulsante «Nuova casella» direttamente nella barra degli indirizzi e nella modalità semplice; un clic genera un indirizzo casuale, passa a quello nuovo e lo associa all'utente connesso quando applicabile.
 - feat: |i18n| Aggiungere il vietnamita (`vi`) all’interfaccia, ai messaggi del Worker, a Telegram e ai riepiloghi e alle traduzioni delle email con IA.
 - feat: |Frontend| Aggiungere il frontend miuix_frontend.
 - feat: |Amministrazione| Imposta la lunghezza del nome casuale e un prefisso personalizzato nella creazione singola o in blocco delle caselle.

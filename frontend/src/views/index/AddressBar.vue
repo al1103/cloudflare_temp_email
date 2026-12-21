@@ -13,6 +13,7 @@ import AddressManagement from '../user/AddressManagement.vue'
 import { getRouterPathWithLang } from '../../utils'
 import AddressSelect from '../../components/AddressSelect.vue'
 import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
+import AutoChangeAddressButton from '../../components/AutoChangeAddressButton.vue'
 
 const router = useRouter()
 
@@ -43,6 +44,7 @@ onMounted(async () => {
             <n-alert type="info" :show-icon="false" :bordered="false">
                 <AddressSelect>
                     <template #actions>
+                        <AutoChangeAddressButton />
                         <n-button class="address-manage" size="small" tertiary type="primary"
                             @click="showAddressManage = true">
                             <n-icon :component="ExchangeAlt" />

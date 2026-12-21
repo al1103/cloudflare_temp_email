@@ -19,8 +19,9 @@ import { processItem } from '../../utils/email-parser'
 import MailContentRenderer from '../../components/MailContentRenderer.vue'
 import AddressSelect from '../../components/AddressSelect.vue'
 import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
+import AutoChangeAddressButton from '../../components/AutoChangeAddressButton.vue'
 
-const { jwt, settings, useSimpleIndex, showAddressCredential, openSettings, loading, inboxShowTotal } = useGlobalState()
+const { jwt, settings, useSimpleIndex, showAddressCredential, openSettings, loading, inboxShowTotal, addressPassword } = useGlobalState()
 const message = useMessage()
 
 // 邮件数据
@@ -37,6 +38,12 @@ const currentAutoRefreshInterval = ref(60)
 const timer = ref(null)
 
 const { t } = useScopedI18n('views.index.SimpleIndex')
+
+const onAutoAddressChanged = async () => {
+    currentPage.value = 1
+    currentAutoRefreshInterval.value = 60
+    await fetchMails()
+}
 
 const openAccountSettings = () => {
     mailTranslation.value = null
@@ -183,7 +190,11 @@ onBeforeUnmount(() => {
         <div v-else>
             <n-card :bordered="false" embedded>
                 <div style="text-align: center; margin-bottom: 16px; font-size: 18px;">
-                    <AddressSelect :showCopy="false" size="small" />
+                    <AddressSelect :showCopy="false" size="small">
+                        <template #actions>
+                            <AutoChangeAddressButton @changed="onAutoAddressChanged" />
+                        </template>
+                    </AddressSelect>
                 </div>
                 <n-flex justify="center">
                     <n-button @click="refreshMails" :loading="loading" type="primary" tertiary size="small">
@@ -277,7 +288,7 @@ onBeforeUnmount(() => {
                 </div>
             </n-card>
         </div>
-        <AddressCredentialModal v-model:show="showAddressCredential" :address="settings.address" :jwt="jwt" />
+        <AddressCredentialModal v-model:show="showAddressCredential" :address="settings.address" :jwt="jwt" :address-password="addressPassword" />
     </div>
 </template>
 
