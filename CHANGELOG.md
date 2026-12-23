@@ -29,6 +29,7 @@
 - feat: |i18n| Add localized Worker errors, Telegram language selection, and Arabic documentation
 - feat: |Frontend| Add an Arabic (`ar`) interface language with a right-to-left layout, Arabic-capable fonts, and a complete translation; Arabic is also available as a mail translation target
 - feat: |Frontend| Add a "My mailboxes" recipient picker in the composer to easily send mail between mailboxes bound to the same user account.
+- feat: |Frontend| Add a "Clear Inbox" button to the Simple Mode and inbox toolbars to delete all emails in the current mailbox after confirmation.
 
 ### Bug Fixes
 

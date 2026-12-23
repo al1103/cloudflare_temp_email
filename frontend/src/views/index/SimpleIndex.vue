@@ -21,6 +21,7 @@ import MailContentRenderer from '../../components/MailContentRenderer.vue'
 import AddressSelect from '../../components/AddressSelect.vue'
 import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
 import AutoChangeAddressButton from '../../components/AutoChangeAddressButton.vue'
+import ClearInboxButton from '../../components/ClearInboxButton.vue'
 
 const { jwt, settings, useSimpleIndex, showAddressCredential, openSettings, loading, inboxShowTotal, addressPassword } = useGlobalState()
 const message = useMessage()
@@ -44,6 +45,15 @@ const { t: addressT } = useScopedI18n('components.AddressSelect')
 
 const onAutoAddressChanged = async () => {
     currentPage.value = 1
+    currentAutoRefreshInterval.value = 60
+    await fetchMails()
+}
+
+const onInboxCleared = async () => {
+    currentMail.value = null
+    currentPage.value = 1
+    totalCount.value = 0
+    hasMore.value = false
     currentAutoRefreshInterval.value = 60
     await fetchMails()
 }
@@ -220,6 +230,7 @@ onBeforeUnmount(() => {
                         </template>
                         {{ t('copyAddress') }}
                     </n-button>
+                    <ClearInboxButton size="medium" @cleared="onInboxCleared" />
                     <n-button @click="useSimpleIndex = false" tertiary round size="medium">
                         <template #icon>
                             <n-icon>

@@ -29,6 +29,7 @@
 - feat: |i18n| Worker-Fehlermeldungen und Telegram-Sprachauswahl übersetzen und die arabische Dokumentation ergänzen
 - feat: |Frontend| Fügen Sie eine arabische (`ar`) Oberflächensprache mit einem Layout von rechts nach links, arabisch-tauglichen Schriftarten und einer vollständigen Übersetzung hinzu; Arabisch steht auch als Zielsprache für die Mailübersetzung zur Verfügung.
 - feat: |Frontend| Fügt dem Verfassen-Dialog eine Empfängerauswahl „Meine Postfächer“ hinzu, um einfach zwischen Postfächern desselben Benutzerkontos zu senden.
+- feat: |Frontend| Fügt der Symbolleiste im einfachen Modus und im Posteingang eine Schaltfläche „Posteingang leeren“ hinzu, um nach Bestätigung alle E-Mails des aktuellen Postfachs zu löschen.
 
 ### Fehlerbehebungen
 

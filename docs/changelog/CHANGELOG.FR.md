@@ -29,6 +29,7 @@
 - feat: |i18n| Ajouter les erreurs Worker localisées, la sélection de langues Telegram et la documentation en arabe
 - feat: |Frontière| Ajouter une langue d'interface arabe ( `ar` ) avec une mise en page de droite à gauche, des polices compatibles avec l'arabe et une traduction complète; l'arabe est également disponible comme cible de traduction par courrier
 - feat: |Frontend| Ajoute un sélecteur de destinataire « Mes boîtes » au compositeur pour envoyer facilement des courriels entre boîtes liées au même compte utilisateur.
+- feat: |Frontend| Ajoute un bouton « Effacer la boîte de réception » aux barres d'outils du mode simple et de la boîte de réception pour supprimer tous les courriels de la boîte actuelle après confirmation.
 
 ### Corrections des bugs
 

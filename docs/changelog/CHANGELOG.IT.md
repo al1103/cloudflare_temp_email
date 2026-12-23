@@ -29,6 +29,7 @@
 - feat: |i18n| Aggiungi errori Worker localizzati, selezione della lingua Telegram e documentazione araba
 - feat: |Fronte| Aggiungi un linguaggio di interfaccia arabo ( `ar` ) con un layout di destra a sinistra, caratteri arabi-capable e una traduzione completa; l'arabo è disponibile anche come destinazione di traduzione per posta
 - feat: |Frontend| Aggiunge un selettore destinatario "Le mie caselle" al compositore per inviare facilmente email tra caselle collegate allo stesso account utente.
+- feat: |Frontend| Aggiunge un pulsante «Svuota casella» alla barra degli strumenti della modalità semplice e della casella di posta per eliminare tutte le email della casella corrente dopo conferma.
 
 ### Correzioni di bug
 

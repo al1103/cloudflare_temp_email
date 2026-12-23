@@ -29,6 +29,7 @@
 - feat: |i18n| Localizar los errores de Worker y la selección de idioma de Telegram, y añadir la documentación en árabe
 - feat: |Frontend| Añadir un idioma de interfaz en árabe (`ar`) con diseño de derecha a izquierda, fuentes compatibles con el árabe y una traducción completa; el árabe también está disponible como idioma de destino para la traducción de correos.
 - feat: |Frontend| Añade un selector de destinatario "Mis buzones" al redactor para enviar correos fácilmente entre buzones vinculados a la misma cuenta de usuario.
+- feat: |Frontend| Añade un botón «Vaciar bandeja de entrada» a las barras de herramientas del modo simple y de la bandeja de entrada para eliminar todos los correos del buzón actual tras confirmación.
 
 ### Correcciones de errores
 

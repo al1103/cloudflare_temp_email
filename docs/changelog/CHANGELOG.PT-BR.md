@@ -29,6 +29,7 @@
 - feat: |i18n| Traduzir erros do Worker e a seleção de idioma do Telegram e adicionar a documentação em árabe
 - feat: |Frontend| Adicione um idioma de interface em árabe (`ar`) com layout da direita para a esquerda, fontes compatíveis com árabe e tradução completa; o árabe também está disponível como idioma de destino para a tradução de e-mails.
 - feat: |Frontend| Adiciona um seletor de destinatário "Minhas caixas" ao compositor para enviar e-mails facilmente entre caixas vinculadas à mesma conta de usuário.
+- feat: |Frontend| Adiciona um botão "Limpar caixa de entrada" às barras de ferramentas do modo simples e da caixa de entrada para excluir todos os e-mails da caixa atual após confirmação.
 
 ### Correções de erros
 

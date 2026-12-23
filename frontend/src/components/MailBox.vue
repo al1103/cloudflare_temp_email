@@ -12,6 +12,7 @@ import { useHomeThemeStyle } from '../utils/home-theme'
 import MailContentRenderer from "./MailContentRenderer.vue";
 import MailSummary from "./MailSummary.vue";
 import InboxPagination from "./InboxPagination.vue";
+import ClearInboxButton from "./ClearInboxButton.vue";
 
 const message = useMessage()
 const themeVars = useThemeVars()
@@ -268,6 +269,15 @@ const backFirstPageAndRefresh = async () => {
   await refresh();
 }
 
+const onInboxCleared = async () => {
+  multiActionMode.value = false;
+  curMail.value = null;
+  rawData.value = [];
+  count.value = 0;
+  hasMore.value = false;
+  await backFirstPageAndRefresh();
+}
+
 const clickRow = (row) => {
   if (multiActionMode.value) {
     row.checked = !row.checked;
@@ -452,6 +462,7 @@ onBeforeUnmount(() => {
               </span>
               <span>{{ autoRefresh ? t('refreshAfter', { msg: autoRefreshInterval }) : t('autoRefresh') }}</span>
             </button>
+            <ClearInboxButton size="small" @cleared="onInboxCleared" />
             <n-button @click="backFirstPageAndRefresh" type="primary" secondary round size="small">
               <template #icon>
                 <n-icon :component="RefreshRound" />
@@ -568,6 +579,7 @@ onBeforeUnmount(() => {
             </span>
             <span>{{ autoRefresh ? t('refreshAfter', { msg: autoRefreshInterval }) : t('autoRefresh') }}</span>
           </button>
+          <ClearInboxButton size="small" @cleared="onInboxCleared" />
           <n-button @click="backFirstPageAndRefresh" type="primary" secondary round size="small">
             <template #icon>
               <n-icon :component="RefreshRound" />
