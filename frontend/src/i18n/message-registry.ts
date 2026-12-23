@@ -373,6 +373,92 @@ export const MESSAGE_REGISTRY = {
     "linkedMailboxes": {
       "en": "Linked Mailboxes",
       "zh": "已绑定邮箱"
+    },
+    "clearLocalAddresses": {
+      "en": "Clear Local Addresses",
+      "zh": "清除本地邮箱地址"
+    },
+    "clearLocalAddressesConfirm": {
+      "en": "Clear all email addresses saved locally in this browser? This cannot be undone.",
+      "zh": "确定清除此浏览器中保存的全部本地邮箱地址吗？此操作不可撤销。"
+    },
+    "clearLocalAddressesSuccess": {
+      "en": "All local email addresses cleared",
+      "zh": "已清除全部本地邮箱地址"
+    }
+  },
+  "components.BulkSendMail": {
+    "title": {
+      "en": "Bulk Send",
+      "zh": "批量发送"
+    },
+    "description": {
+      "en": "No login required. Each email is sent from a newly generated random address to the same recipient.",
+      "zh": "无需登录，每封邮件都会自动生成一个新的随机发件地址并发送到同一收件人。"
+    },
+    "recipientAddress": {
+      "en": "Recipient Address",
+      "zh": "收件人地址"
+    },
+    "count": {
+      "en": "Number of Emails",
+      "zh": "发送数量"
+    },
+    "fromName": {
+      "en": "Sender Name",
+      "zh": "发件人名称"
+    },
+    "toName": {
+      "en": "Recipient Name",
+      "zh": "收件人名称"
+    },
+    "subject": {
+      "en": "Subject",
+      "zh": "主题"
+    },
+    "content": {
+      "en": "Content",
+      "zh": "正文"
+    },
+    "contentPlaceholder": {
+      "en": "Write the email content here...",
+      "zh": "在此输入邮件正文..."
+    },
+    "html": {
+      "en": "HTML content",
+      "zh": "HTML 内容"
+    },
+    "send": {
+      "en": "Send",
+      "zh": "发送"
+    },
+    "generatedAddresses": {
+      "en": "Generated Sender Addresses",
+      "zh": "已生成的发件地址"
+    },
+    "success": {
+      "en": "Sent {count} email(s) successfully",
+      "zh": "成功发送 {count} 封邮件"
+    },
+    "toMailEmpty": {
+      "en": "Please enter the recipient address",
+      "zh": "请输入收件人地址"
+    },
+    "subjectEmpty": {
+      "en": "Please enter the subject",
+      "zh": "请输入邮件主题"
+    },
+    "contentEmpty": {
+      "en": "Please enter the content",
+      "zh": "请输入邮件正文"
+    },
+    "invalidCount": {
+      "en": "Please enter a valid number of emails (1-20)",
+      "zh": "请输入有效的发送数量（1-20）"
+    },
+    "turnstileRequired": {
+      "en": "Please complete the verification first",
+      "zh": "请先完成人机验证"
     }
   },
   "components.AutoChangeAddress": {
@@ -1601,6 +1687,10 @@ export const MESSAGE_REGISTRY = {
     "refreshSuccess": {
       "en": "Mails refreshed successfully",
       "zh": "邮件刷新成功"
+    },
+    "bulkSend": {
+      "en": "Bulk Send",
+      "zh": "批量发送"
     }
   },
   "views.index.TelegramAddress": {

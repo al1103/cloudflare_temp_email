@@ -6,9 +6,10 @@ import { WorkerMailer, WorkerMailerOptions } from 'worker-mailer';
 
 import i18n from '../i18n';
 import { CONSTANTS } from '../constants'
-import { getJsonSetting, getDomains, getBooleanValue, getJsonObjectValue, getDomainMapValue, getMailDomain, includesDomain } from '../utils';
+import { getJsonSetting, getDomains, getBooleanValue, getIntValue, getJsonObjectValue, getDomainMapValue, getMailDomain, includesDomain, checkCfTurnstile, isAddressCountLimitReached } from '../utils';
+import { generateRandomName } from '../utils/address_creation';
 import { GeoData } from '../models'
-import { handleListQuery, isSendMailBindingEnabled, updateAddressUpdatedAt } from '../common'
+import { handleListQuery, isSendMailBindingEnabled, isAnySendMailEnabled, updateAddressUpdatedAt, newAddress, getAddressPrefix } from '../common'
 import { getSendBalanceState, requestSendMailAccess } from './send_balance';
 import { ensureSendMailLimit, increaseSendMailLimitCount } from './send_mail_limit_utils';
 
@@ -258,6 +259,94 @@ api.post('/api/send_mail', async (c) => {
         return c.text(`Failed to send mail ${(e as Error).message}`, 400)
     }
     return c.json({ status: "ok" })
+})
+
+const MAX_BULK_SEND_COUNT = 20;
+const DEFAULT_BULK_SEND_COUNT = 3;
+
+api.post('/api/send_bulk_mail', async (c) => {
+    const msgs = i18n.getMessagesbyContext(c);
+    if (!getBooleanValue(c.env.ENABLE_USER_CREATE_EMAIL)) {
+        return c.text(msgs.NewAddressDisabledMsg, 403)
+    }
+    const userPayload = c.get("userPayload");
+    if (getBooleanValue(c.env.DISABLE_ANONYMOUS_USER_CREATE_EMAIL) && !userPayload) {
+        return c.text(msgs.NewAddressAnonymousDisabledMsg, 403)
+    }
+    if (!isAnySendMailEnabled(c)) {
+        return c.text(msgs.EnableResendOrSmtpOrSendMailMsg, 403)
+    }
+    const reqJson = await c.req.json();
+    const maxCount = Math.min(
+        Math.max(getIntValue(c.env.MAX_BULK_SEND_COUNT, DEFAULT_BULK_SEND_COUNT), 1),
+        MAX_BULK_SEND_COUNT
+    );
+    const count = Number(reqJson.count);
+    if (!Number.isInteger(count) || count < 1 || count > maxCount) {
+        return c.text(`${msgs.InvalidInputMsg} (count: 1-${maxCount})`, 400)
+    }
+    if (userPayload && await isAddressCountLimitReached(c, userPayload.user_id, c.get("userRolePayload"))) {
+        return c.text(msgs.MaxAddressCountReachedMsg, 400)
+    }
+    try {
+        await checkCfTurnstile(c, reqJson.cf_token);
+    } catch (error) {
+        return c.text(msgs.TurnstileCheckFailedMsg, 400)
+    }
+    const toMail = `${reqJson.to_mail ?? ''}`.trim();
+    if (!toMail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toMail)) {
+        return c.text(msgs.InvalidToMailMsg, 400)
+    }
+    const sendBlockList = await getJsonSetting(c, CONSTANTS.SEND_BLOCK_LIST_KEY) as string[];
+    if (sendBlockList && sendBlockList.some((item) => toMail.includes(item))) {
+        return c.text(msgs.AddressBlockedMsg, 400)
+    }
+    const subject = `${reqJson.subject ?? ''}`.trim();
+    const content = `${reqJson.content ?? ''}`;
+    if (!subject) {
+        return c.text(msgs.SubjectEmptyMsg, 400)
+    }
+    if (!content.trim()) {
+        return c.text(msgs.ContentEmptyMsg, 400)
+    }
+    await ensureSendMailLimit(c);
+
+    const mailPayload = {
+        from_name: `${reqJson.from_name ?? ''}`.trim(),
+        to_name: `${reqJson.to_name ?? ''}`.trim(),
+        to_mail: toMail,
+        subject,
+        content,
+        is_html: Boolean(reqJson.is_html),
+    };
+    const addressPrefix = await getAddressPrefix(c);
+    const sourceMeta = c.req.raw.headers.get("cf-connecting-ip")
+        || c.req.raw.headers.get("X-Forwarded-For")?.split(',')[0]?.trim()
+        || c.req.raw.headers.get("X-Real-IP")
+        || 'web:bulk-send';
+    const addresses: string[] = [];
+    try {
+        for (let i = 0; i < count; i++) {
+            const name = generateRandomName(c);
+            const { address } = await newAddress(c, {
+                name,
+                domain: undefined,
+                enablePrefix: true,
+                enableRandomSubdomain: false,
+                checkLengthByConfig: true,
+                addressPrefix,
+                sourceMeta,
+            });
+            // Generated addresses have no send balance; allow this controlled
+            // bulk flow while keeping domain, block list and global send limits.
+            await sendMail(c, address, mailPayload, { isAdmin: true });
+            addresses.push(address);
+        }
+    } catch (e) {
+        console.error("Failed to send bulk mail", e);
+        return c.text(`Failed to send bulk mail ${(e as Error).message}`, 400)
+    }
+    return c.json({ status: "ok", count: addresses.length, addresses })
 })
 
 api.post('/external/api/send_mail', async (c) => {

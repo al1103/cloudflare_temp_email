@@ -76,6 +76,7 @@ app.use('/*', async (c, next) => {
 		c.req.path.startsWith("/api/new_address")
 		|| c.req.path.startsWith("/api/address_login")
 		|| c.req.path.startsWith("/api/send_mail")
+		|| c.req.path.startsWith("/api/send_bulk_mail")
 		|| c.req.path.startsWith("/external/api/send_mail")
 		|| (c.req.path.startsWith("/user_api/address/") && c.req.path.endsWith("/send_mail"))
 		|| c.req.path.startsWith("/user_api/register")
@@ -163,7 +164,9 @@ const checkoutUserRolePayload = async (
 
 // api auth
 app.use('/api/*', async (c, next) => {
-	if (c.req.path.startsWith("/api/new_address")) {
+	if (c.req.path.startsWith("/api/new_address")
+		|| c.req.path.startsWith("/api/send_bulk_mail")
+	) {
 		await checkUserPayload(c);
 		await next();
 		return;

@@ -8,7 +8,8 @@ import {
     RefreshFilled,
     ArrowBackIosNewFilled,
     ArrowForwardIosFilled,
-    SettingsFilled
+    SettingsFilled,
+    SendRound
 } from '@vicons/material'
 
 import { useGlobalState } from '../../store'
@@ -21,7 +22,8 @@ import MailContentRenderer from '../../components/MailContentRenderer.vue'
 import AddressSelect from '../../components/AddressSelect.vue'
 import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
 import AutoChangeAddressButton from '../../components/AutoChangeAddressButton.vue'
-import ClearInboxButton from '../../components/ClearInboxButton.vue'
+import ClearLocalAddressesButton from '../../components/ClearLocalAddressesButton.vue'
+import BulkSendMail from '../../components/BulkSendMail.vue'
 
 const { jwt, settings, useSimpleIndex, showAddressCredential, openSettings, loading, inboxShowTotal, addressPassword } = useGlobalState()
 const message = useMessage()
@@ -36,6 +38,7 @@ const currentMail = ref(null)
 const mailTranslation = ref(null)
 watch(() => currentMail.value?.id, () => { mailTranslation.value = null; })
 const showAccountSettingsCard = ref(false)
+const showBulkSendCard = ref(false)
 const accountSettingsCard = ref(null)
 const currentAutoRefreshInterval = ref(60)
 const timer = ref(null)
@@ -45,15 +48,6 @@ const { t: addressT } = useScopedI18n('components.AddressSelect')
 
 const onAutoAddressChanged = async () => {
     currentPage.value = 1
-    currentAutoRefreshInterval.value = 60
-    await fetchMails()
-}
-
-const onInboxCleared = async () => {
-    currentMail.value = null
-    currentPage.value = 1
-    totalCount.value = 0
-    hasMore.value = false
     currentAutoRefreshInterval.value = 60
     await fetchMails()
 }
@@ -230,7 +224,16 @@ onBeforeUnmount(() => {
                         </template>
                         {{ t('copyAddress') }}
                     </n-button>
-                    <ClearInboxButton size="medium" @cleared="onInboxCleared" />
+                    <ClearLocalAddressesButton size="medium" />
+                    <n-button v-if="openSettings.enableSendMail" @click="showBulkSendCard = !showBulkSendCard"
+                        tertiary round size="medium">
+                        <template #icon>
+                            <n-icon>
+                                <SendRound />
+                            </n-icon>
+                        </template>
+                        {{ t('bulkSend') }}
+                    </n-button>
                     <n-button @click="useSimpleIndex = false" tertiary round size="medium">
                         <template #icon>
                             <n-icon>
@@ -260,6 +263,11 @@ onBeforeUnmount(() => {
                 class="simple-panel simple-settings-panel"
                 @close="showAccountSettingsCard = false" :title="t('mailboxSettings')">
                 <AccountSettings />
+            </n-card>
+
+            <n-card v-else-if="showBulkSendCard" :bordered="false" closable
+                class="simple-panel" @close="showBulkSendCard = false" :title="t('bulkSend')">
+                <BulkSendMail />
             </n-card>
 
             <n-card v-else :bordered="false" class="simple-panel simple-mail-panel">
