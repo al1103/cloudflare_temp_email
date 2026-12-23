@@ -1424,6 +1424,18 @@ export const MESSAGE_REGISTRY = {
       "en": "Compose email",
       "zh": "写邮件"
     },
+    "myMailboxes": {
+      "en": "My mailboxes",
+      "zh": "我的邮箱"
+    },
+    "noOtherMailboxes": {
+      "en": "No other mailboxes",
+      "zh": "没有其他邮箱"
+    },
+    "searchMailboxes": {
+      "en": "Search mailboxes...",
+      "zh": "搜索邮箱..."
+    },
     "content": {
       "en": "Content",
       "zh": "内容"

@@ -6,6 +6,7 @@ import { computed, onMounted, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { SendRound } from '@vicons/material'
 import AdminContact from '../common/AdminContact.vue'
 import ShadowHtmlComponent from '../../components/ShadowHtmlComponent.vue'
+import RecipientAddressField from '../../components/RecipientAddressField.vue'
 
 import { useGlobalState } from '../../store'
 import { api } from '../../api'
@@ -214,8 +215,10 @@ onMounted(async () => {
                         <n-grid-item>
                             <n-form-item :label="t('recipientAddress')" required
                                 :label-props="{ for: 'send-mail-recipient-address' }">
-                                <n-input v-model:value="sendMailModel.toMail"
-                                    :input-props="{ id: 'send-mail-recipient-address' }" />
+                            <RecipientAddressField v-model:value="sendMailModel.toMail"
+                                :sender-address="settings.address"
+                                :allow-own-mailboxes="Boolean(userSettings.user_id)"
+                                input-id="send-mail-recipient-address" />
                             </n-form-item>
                         </n-grid-item>
                         <n-grid-item>

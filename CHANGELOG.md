@@ -28,6 +28,7 @@
 - feat: |i18n| Add Traditional Chinese, French, Russian, and Italian across the interface, Worker, Telegram, and documentation.
 - feat: |i18n| Add localized Worker errors, Telegram language selection, and Arabic documentation
 - feat: |Frontend| Add an Arabic (`ar`) interface language with a right-to-left layout, Arabic-capable fonts, and a complete translation; Arabic is also available as a mail translation target
+- feat: |Frontend| Add a "My mailboxes" recipient picker in the composer to easily send mail between mailboxes bound to the same user account.
 
 ### Bug Fixes
 
